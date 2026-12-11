@@ -78,6 +78,18 @@ export const builds: Project[] = [
   process: 'A low-cost e-nose for early Parkinson’s screening that analyzes sebum-derived VOC patterns using ML to identify Parkinson’s-like chemical signatures. Selected for the IYA Venture Showcase.',
   },
   {
+    title: 'Does Scrolling Tell the Whole Story?',
+  links: [
+    { label: 'Explore live dashboard', href: '/projects/scrolling-dashboard.html' }
+  ],
+  tags: ['Machine Learning', 'Python', 'scikit-learn', 'Data Visualization'],
+    image: '/images/projects/scrolling-gpa.png',
+    category: 'Machine Learning',
+    variant: 'build-scrolling',
+  description: 'Can social media habits predict a student’s GPA, and do sleep and stress make that prediction better? An ML study of 4,500 student records with an interactive dashboard.',
+  process: 'ACAD 191 (Python for Machine Intelligence) final project. Daily social media use had a strong negative correlation with GPA (r = −0.71): students who scroll more tend to have lower GPAs, though it shows a pattern, not a cause. Data prep: 85 rows with no GPA removed, leaving 4,415 students split 80/20 into 3,532 training and 883 held-out test records, with a scikit-learn Pipeline + ColumnTransformer fit only on training data (median fill for 46 missing stress scores, StandardScaler, one-hot encoding for platform, device and other categories). Models: five-fold cross-validation compared Ridge Regression and Random Forest, with and without sleep and stress. Adding sleep and stress lowered error for both, and Ridge won (RMSE 0.2659 vs. 0.2758 on habits alone), since GPA’s links are mostly straight-line. Tuning: three rounds of GridSearchCV, each narrowing the last, landed on alpha = 75. Result: on 883 students the model never saw, test RMSE was 0.2697 (off by about 0.27 GPA points), 34% lower error than guessing the average GPA, with no overfitting (training 0.2648, CV 0.2657, test 0.2697). Built an interactive dashboard to explore how GPA, sleep and stress shift with daily use.',
+  },
+  {
     title: 'Promptly',
   links: [
     { label: 'View video demo', href: 'https://drive.google.com/file/d/132DfB7zeUgF56ENpbQQ1iE52m40cQJsM/view?usp=sharing' },
