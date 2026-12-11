@@ -94,7 +94,8 @@ function AimsCaseStudy({ project, onClose }: { project: Project; onClose: () => 
         </header>
         {!isShip && !isEcho && !isAeris && !isScrolling && project.image && <img className="aims-cover" src={project.image} alt={`${project.title} project overview`} />}
         {isScrolling ? <>
-          <figure className="echo-figure"><a href="/projects/scrolling-dashboard.html" target="_blank" rel="noopener noreferrer" aria-label="Open the interactive dashboard"><img src="/images/projects/scrolling/dashboard.jpg" alt="Interactive dashboard showing GPA, sleep and stress by daily social media use" loading="lazy" /></a><figcaption>The finished interactive dashboard, set to a six-hour daily-use cutoff. <a href="/projects/scrolling-dashboard.html" target="_blank" rel="noopener noreferrer">Explore it live ↗</a></figcaption></figure>
+          <a className="scrolling-live-btn" href="/projects/scrolling-dashboard.html" target="_blank" rel="noopener noreferrer">Explore the live dashboard ↗</a>
+          <figure className="echo-figure"><a href="/projects/scrolling-dashboard.html" target="_blank" rel="noopener noreferrer" aria-label="Open the interactive dashboard"><img src="/images/projects/scrolling/dashboard.jpg" alt="Interactive dashboard showing GPA, sleep and stress by daily social media use" loading="lazy" /></a><figcaption>The finished interactive dashboard, set to a six-hour daily-use cutoff. Click to explore it live.</figcaption></figure>
           <section><p className="aims-eyebrow">01 / THE QUESTION</p><h3>Is screen time the whole story?</h3><p>It’s easy to assume more scrolling means worse grades. This project tests that with data: using 4,500 student records (16 columns covering daily social media use, weekend use, sleep, stress, platform and more), can a model predict a student’s GPA from their social media habits, and does adding sleep and stress make the prediction better? GPA is a number from 1.9 to 4.0, so this is a regression problem, measured in how many GPA points the model is off by (RMSE).</p></section>
           <section><p className="aims-eyebrow">02 / EXPLORING THE DATA</p><h3>Getting to know 4,500 students</h3><p>Before modeling, every numeric column was profiled with info(), describe() and histograms. Most students use social media 2–6 hours a day, the middle half sleep between 6 and 7.5 hours, and GPAs skew high, with a cluster at 4.0. Eighty-five rows had no GPA and 46 were missing a stress score.</p></section>
           <div className="aims-figures">
@@ -179,6 +180,8 @@ function AimsCaseStudy({ project, onClose }: { project: Project; onClose: () => 
         figure { margin: 0; }
         figure img { display: block; width: 100%; height: 380px; object-fit: contain; background: white; border-radius: 14px; }
         figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; }
+        .scrolling-live-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 12px 22px; border-radius: 999px; background: #e0524f; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+        .scrolling-live-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224,82,79,.35); }
         .aims-source { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 5px; }
         @media(max-width: 650px) { .aims-case { padding: 24px; } .aims-figures { grid-template-columns: 1fr; } .aims-case-overlay { padding: 12px; } }
       `}</style>
@@ -244,11 +247,12 @@ export function ProjectsSection() {
   } : project);
   const visibleBuilds = updatedBuilds.filter((project) => project.category !== 'Consulting' && project.title !== 'Sustainable Innovative House' && project.title.toLowerCase() !== 'haptiq' && !['glamor lab', 'ai communication assistant'].includes(project.title.toLowerCase()));
   const selectedBuilds = [
-    ...visibleBuilds.filter((project) => !['17 degrees', 'restart', 'rewind'].includes(project.title.trim().toLowerCase())),
+    ...visibleBuilds.filter((project) => !['17 degrees', 'restart', 'rewind', 'does scrolling tell the whole story?'].includes(project.title.trim().toLowerCase())),
     GLAMOR,
     HAPTIQ,
     ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === '17 degrees'),
     ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === 'restart'),
+    ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === 'does scrolling tell the whole story?'),
     ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === 'rewind'),
   ];
 
