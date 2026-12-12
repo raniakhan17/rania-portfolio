@@ -46,7 +46,12 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           <h2 id="joyride-title">Joyride</h2>
           <p className="joyride-subtitle">Racecar Simulator Driving Game</p>
           <div className="modal-tags"><span>Physical Computing</span><span>Arduino</span><span>Electronics</span><span>Soldering</span><span>Laser Cutting</span><span>Game Design</span></div>
-          <p className="modal-description">Joyride is a tabletop arcade racing simulator. Our team built a laser-cut cabinet with a real steering wheel and a joystick throttle, wired them to an Arduino, and connected them to a driving game with three worlds: Grand Prix, River Run and Deep Space. Turning the wheel steers, and pushing the joystick forward or back drives.</p>
+          <p className="modal-description">Joyride is a tabletop arcade racing simulator I designed and built end to end: a laser-cut cabinet with a real steering wheel and a joystick throttle, wired to an Arduino and connected to a driving game with three worlds, Grand Prix, River Run and Deep Space. Turning the wheel steers, and pushing the joystick forward or back drives.</p>
+          <dl className="joyride-summary">
+            <div><dt>Problem</dt><dd>Racing games played on a keyboard don’t feel like driving.</dd></div>
+            <div><dt>My role</dt><dd>Solo builder: concept, cabinet design and laser cutting, electronics and soldering, Arduino integration and calibration.</dd></div>
+            <div><dt>Outcome</dt><dd>A working, playable cabinet with three game worlds, demoed in class.</dd></div>
+          </dl>
           <figure className="joyride-video">
             <video autoPlay muted loop playsInline controls preload="metadata" poster={`${assets}/demo-poster.jpg`} aria-label="Joyride being played with the steering wheel and joystick">
               <source src={`${assets}/demo.mp4`} type="video/mp4" />
@@ -73,7 +78,7 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           <section>
             <p className="joyride-eyebrow">03 / ELECTRONICS &amp; SOLDERING</p>
             <h3>Wiring the wheel and joystick to an Arduino</h3>
-            <p>An Arduino UNO R4 WiFi reads both controls as analog inputs: the joystick’s Y axis on A1 and the steering potentiometer’s wiper on A2, with 5V and ground shared through power rails. We soldered leads onto the potentiometer and joystick, then moved the circuit from a breadboard onto a solderable proto board so the connections would hold up inside the cabinet while people played.</p>
+            <p>An Arduino UNO R4 WiFi reads both controls as analog inputs: the joystick’s Y axis on A1 and the steering potentiometer’s wiper on A2, with 5V and ground shared through power rails. I soldered leads onto the potentiometer and joystick, then moved the circuit from a breadboard onto a solderable proto board so the connections would hold up inside the cabinet while people played.</p>
             <figure><img src={`${assets}/schematic.jpg`} alt="Wiring schematic connecting the joystick and potentiometer to an Arduino UNO R4 WiFi" loading="lazy" /><figcaption>Wiring schematic: joystick to A1, potentiometer to A2, shared 5V and ground.</figcaption></figure>
             <figure><img src={`${assets}/soldering.jpg`} alt="Soldering the potentiometer and joystick leads at a workbench" loading="lazy" /><figcaption>Soldering the potentiometer and joystick.</figcaption></figure>
             <figure><img src={`${assets}/perfboard.jpg`} alt="Soldered proto board with wires running into the cabinet" loading="lazy" /><figcaption>The circuit moved onto a soldered proto board inside the cabinet.</figcaption></figure>
@@ -82,7 +87,7 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           <section>
             <p className="joyride-eyebrow">04 / SOFTWARE &amp; CALIBRATION</p>
             <h3>Making the wheel feel accurate</h3>
-            <p>Every potentiometer reads a little differently, so we added a five-step control setup that runs before the game: players turn the wheel fully left, center it and turn it fully right, and the game maps their real range of motion. We also fixed a bug where the joystick and potentiometer interfered with each other. Both were sending numbers over serial, so we switched the joystick to send letters, which kept the two inputs separate.</p>
+            <p>Every potentiometer reads a little differently, so I added a five-step control setup that runs before the game: players turn the wheel fully left, center it and turn it fully right, and the game maps their real range of motion. I also fixed a bug where the joystick and potentiometer interfered with each other. Both were sending numbers over serial, so I switched the joystick to send letters, which kept the two inputs separate.</p>
             <figure><img src={`${assets}/calibration.jpg`} alt="Joyride control setup screen asking the player to turn the wheel fully left" loading="lazy" /><figcaption>The calibration flow that runs before each session.</figcaption></figure>
           </section>
 
@@ -102,6 +107,11 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           .joyride-btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 999px; background: #d93a36; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .2s, box-shadow .2s; }
           .joyride-btn.secondary { background: var(--line); color: var(--primary); }
           .joyride-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+          .joyride-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 0; }
+          .joyride-summary div { padding: 14px 16px; border-radius: 14px; background: var(--line); }
+          .joyride-summary dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+          .joyride-summary dd { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
+          @media (max-width: 650px) { .joyride-summary { grid-template-columns: 1fr; } }
           .joyride-case section { margin-top: 40px; }
           .joyride-case h3 { margin: 8px 0 14px; font-size: 23px; line-height: 1.3; }
           .joyride-case section p { font-size: 15px; line-height: 1.8; }
