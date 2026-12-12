@@ -10,6 +10,7 @@ import PatentRow from '@/components/PatentRow';
 import ConsultingPanels from '@/components/ConsultingPanels';
 import Reveal from '@/components/Reveal';
 import { CaseGlance } from '@/components/CaseGlance';
+import { PressSection } from '@/components/PressSection';
 import type { WorksWheelItem } from '@/components/ui/works-wheel';
 
 const GLAMOR: Project = {
@@ -355,6 +356,8 @@ export function ProjectsSection() {
           </div>
         </Reveal>
       </section>
+
+      <PressSection />
 
       <style jsx global>{`
         #projects .portfolio-builds-grid .build-xr img { transform: scale(1.45); transform-origin: center; }
