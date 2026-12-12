@@ -7,6 +7,8 @@ export type Project = {
   image?: string;
   featured?: boolean;
   tags?: string[];
+  outcomes?: string[];
+  problem?: string;
   links?: Array<{
     label: string;
     href: string;
@@ -54,6 +56,7 @@ export const patents: Project[] = [
 export const builds: Project[] = [
   {
     title: 'Echo',
+  outcomes: ['LvlUp Ventures funding', '$1K USC MAIA grant'],
   links: [
     { label: 'View deck', href: 'https://drive.google.com/file/d/1zdS1QHoX4W8jVacJ3-A6gpdyKE8bv4av/view?usp=sharing' },
     { label: 'View demo', href: 'https://www.youtube.com/watch?v=2yUzdfJs4fU' }
@@ -67,6 +70,7 @@ export const builds: Project[] = [
   },
   {
     title: 'Aeris',
+  outcomes: ['$25K patent grant', 'IYA Venture Showcase'],
   links: [
     { label: 'View project', href: 'https://aeris-web-seven.vercel.app/' },
     { label: 'View deck', href: 'https://docs.google.com/presentation/d/1NlNEKSAUaA9175SBm6sdMOWMa5FhjjInudskDqFa0KQ/edit?usp=sharing' }
@@ -80,6 +84,7 @@ export const builds: Project[] = [
   },
   {
     title: 'Does Scrolling Tell the Whole Story?',
+  outcomes: ['34% better than baseline'],
   links: [
     { label: 'Explore live dashboard', href: '/projects/scrolling-dashboard.html' }
   ],
@@ -92,6 +97,8 @@ export const builds: Project[] = [
   },
   {
     title: 'Promptly',
+  outcomes: ['1st place · AI4Good Hackathon'],
+  problem: 'AI prompts are often wordier than they need to be, and every extra token takes compute.',
   links: [
     { label: 'View video demo', href: 'https://drive.google.com/file/d/132DfB7zeUgF56ENpbQQ1iE52m40cQJsM/view?usp=sharing' },
     { label: 'View deck', href: 'https://www.figma.com/proto/iJ87F4XXYLbbNgmHeXtWXj/PROMPTLY?node-id=85-206&t=kRJXZAJUY0R0zuoc-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=63%3A189' }
@@ -105,6 +112,8 @@ export const builds: Project[] = [
   },
   {
     title: 'Claude9',
+  outcomes: ['Funded · Mosaic Case Competition'],
+  problem: 'AI tools make it easy to build a prototype, but turning it into a deployed, market-ready product still takes customer insight, infrastructure and iteration.',
   links: [
     { label: 'View deck', href: 'https://www.figma.com/proto/nKxWurMXCINdBnZ4GyuGoo/Claude9-MBSA?node-id=4-33&t=pUruC5guPm9tFwko-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A33&show-proto-sidebar=1' }
   ],
@@ -117,6 +126,8 @@ export const builds: Project[] = [
   },
   {
     title: 'Drone Defense',
+  outcomes: ['Conrad Innovator'],
+  problem: 'Mass shootings in public spaces call for faster firearm detection and response.',
   links: [
     { label: 'View pitch video', href: 'https://drive.google.com/file/d/1bP9gaoH_wK747qdn1ubVSKve--MGeazW/view?usp=sharing' },
     { label: 'View business plan', href: 'https://drive.google.com/file/d/1Vgibj5vMpDMpooDWZM8FMRhCaSCc0kH0/view?usp=sharing' },
@@ -131,6 +142,7 @@ export const builds: Project[] = [
   },
   {
     title: 'XR Fitness Trainer',
+  problem: 'Training on your own means no real-time feedback on how you’re doing.',
   links: [
     { label: 'View pitch deck', href: 'https://www.figma.com/deck/riKh2g3rAAIwn4ENVLJop5/XR-Fitness-Coach?node-id=1-1018&t=YTufU6jaelex3imj-1' }
   ],
@@ -143,6 +155,8 @@ export const builds: Project[] = [
   },
   {
     title: '17 Degrees',
+  outcomes: ['Thousands of sales'],
+  problem: 'Building a global e-commerce business from the ground up.',
   links: [],
   tags: ['E-Commerce'],
     image: '/images/projects/seventeen-degrees.png',
@@ -153,6 +167,8 @@ export const builds: Project[] = [
   },
   {
     title: 'Restart',
+  outcomes: ['Featured in Frisco Style', 'Grant-funded'],
+  problem: 'Students in underserved communities often don’t have a laptop, which locks them out of technology and education.',
   links: [
     { label: 'View project', href: 'https://drive.google.com/file/d/1Ygz-uEg3eVwnxrAilcz68saCogqGfXnC/view?usp=sharing' },
     { label: 'Frisco Style feature', href: 'https://friscostyle.com/access-granted/' }
@@ -178,6 +194,7 @@ export const builds: Project[] = [
   },
   {
     title: 'Rewind',
+  outcomes: ['1st place'],
   links: [
     { label: 'View project', href: 'https://drive.google.com/file/d/1ApsRx0uram8_-69UeTRWuK-xYw1lC5m8/view?usp=sharing' }
   ],
@@ -190,6 +207,7 @@ export const builds: Project[] = [
   },
   {
     title: 'Halo',
+  problem: 'People living with chronic illness and neurodegenerative conditions need support for cognitive function in the moment, not just at appointments.',
   links: [
     { label: 'View project', href: 'https://canva.link/2rtk4st7owizch5' }
   ],

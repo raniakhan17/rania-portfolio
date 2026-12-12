@@ -1,6 +1,7 @@
 import { FallingPattern } from '@/components/ui/falling-pattern';
 import { GlassCursor } from '@/components/GlassCursor';
 import { HeroTitle } from '@/components/HeroTitle';
+import { HeroLinks } from '@/components/HeroLinks';
 import { StampLogo } from '@/components/StampLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
@@ -17,6 +18,7 @@ export function Hero() {
 
       <div className="intro">
         <HeroTitle />
+        <HeroLinks />
       </div>
     </section>
   );

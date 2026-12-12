@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { CaseGlance } from '@/components/CaseGlance';
 
 const assets = '/images/design/joyride';
 
@@ -47,10 +48,7 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           <p className="joyride-subtitle">Racecar Simulator Driving Game</p>
           <div className="modal-tags"><span>Physical Computing</span><span>Arduino</span><span>Electronics</span><span>Soldering</span><span>Laser Cutting</span><span>Game Design</span></div>
           <p className="modal-description">Joyride is a tabletop arcade racing simulator I designed and built end to end: a laser-cut cabinet with a real steering wheel and a joystick throttle, wired to an Arduino and connected to a driving game with three worlds, Grand Prix, River Run and Deep Space. Turning the wheel steers, and pushing the joystick forward or back drives.</p>
-          <dl className="joyride-summary">
-            <div><dt>Problem</dt><dd>Racing games played on a keyboard don’t feel like driving.</dd></div>
-            <div><dt>Outcome</dt><dd>A working, playable cabinet with three game worlds, demoed in class.</dd></div>
-          </dl>
+          <CaseGlance problem="Racing games played on a keyboard don’t feel like driving." outcomes={['A working, playable cabinet with three game worlds, demoed in class']} />
           <figure className="joyride-video">
             <video autoPlay muted loop playsInline controls preload="metadata" poster={`${assets}/demo-poster.jpg`} aria-label="Joyride being played with the steering wheel and joystick">
               <source src={`${assets}/demo.mp4`} type="video/mp4" />
