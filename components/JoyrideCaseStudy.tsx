@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 const assets = '/images/design/joyride';
-const trailer = 'https://drive.google.com/file/d/1xOJ3CzBKcyK3jxkDgDepSdZLyUtBvjRb/view?usp=sharing';
-const presentation = 'https://www.figma.com/deck/VM11OQxQEAQVaQmoshKl9A/Final-Project-Milestone-1---Race-Lab-Progress?node-id=0-1&t=S0F9tJl61fDYTtuJ-1';
 
 export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
@@ -49,10 +47,6 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           <p className="joyride-subtitle">Racecar Simulator Driving Game</p>
           <div className="modal-tags"><span>Physical Computing</span><span>Arduino</span><span>Electronics</span><span>Soldering</span><span>Laser Cutting</span><span>Game Design</span></div>
           <p className="modal-description">Joyride is a tabletop arcade racing simulator. Our team built a laser-cut cabinet with a real steering wheel and a joystick throttle, wired them to an Arduino, and connected them to a driving game with three worlds: Grand Prix, River Run and Deep Space. Turning the wheel steers, and pushing the joystick forward or back drives.</p>
-          <div className="joyride-links">
-            <a className="joyride-btn" href={trailer} target="_blank" rel="noopener noreferrer">Watch the trailer ↗</a>
-            <a className="joyride-btn secondary" href={presentation} target="_blank" rel="noopener noreferrer">View final presentation ↗</a>
-          </div>
           <figure className="joyride-video">
             <video autoPlay muted loop playsInline controls preload="metadata" poster={`${assets}/demo-poster.jpg`} aria-label="Joyride being played with the steering wheel and joystick">
               <source src={`${assets}/demo.mp4`} type="video/mp4" />
