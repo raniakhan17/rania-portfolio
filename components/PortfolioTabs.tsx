@@ -7,6 +7,7 @@ import { ProjectModal } from '@/components/ProjectModal';
 import { PhotoboothCaseStudy } from '@/components/PhotoboothCaseStudy';
 import { MuralCaseStudy } from '@/components/MuralCaseStudy';
 import { CarouselCaseStudy } from '@/components/CarouselCaseStudy';
+import { JoyrideCaseStudy } from '@/components/JoyrideCaseStudy';
 import { designWork, type Project } from '@/lib/portfolio-data';
 
 const designImages: Record<string, string> = {
@@ -78,6 +79,16 @@ function DesignSlider() {
     image: '/images/design/photobooth/cover.jpg',
     tags: ['Product Design', '3D Modeling', 'Digital Fabrication', 'Interaction Design'],
   });
+  const joyrideAfter = cards.findIndex((project) => project.variant === 'design-carousel');
+  cards.splice(joyrideAfter >= 0 ? joyrideAfter + 1 : cards.length, 0, {
+    title: 'Racecar Simulator Driving Game | Joyride',
+    category: 'Physical Computing · Game Design',
+    description: 'A laser-cut arcade racing cabinet with a real steering wheel and joystick throttle, wired to an Arduino and a three-world driving game.',
+    process: '',
+    variant: 'design-joyride',
+    image: '/images/design/joyride/cover.jpg',
+    tags: ['Physical Computing', 'Arduino', 'Electronics', 'Soldering', 'Laser Cutting'],
+  });
   function move(direction: number) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     track.current?.scrollBy({ left: direction * 324, behavior: reduced ? 'auto' : 'smooth' });
@@ -117,7 +128,9 @@ function DesignSlider() {
           ))}
         </div>
       </div>
-      {active?.variant === 'design-carousel'
+      {active?.variant === 'design-joyride'
+        ? <JoyrideCaseStudy onClose={() => setActive(null)} />
+        : active?.variant === 'design-carousel'
         ? <CarouselCaseStudy onClose={() => setActive(null)} />
         : active?.variant === 'design-photobooth'
           ? <PhotoboothCaseStudy onClose={() => setActive(null)} />
