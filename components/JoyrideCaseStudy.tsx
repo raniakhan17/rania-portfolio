@@ -49,7 +49,6 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           <p className="modal-description">Joyride is a tabletop arcade racing simulator I designed and built end to end: a laser-cut cabinet with a real steering wheel and a joystick throttle, wired to an Arduino and connected to a driving game with three worlds, Grand Prix, River Run and Deep Space. Turning the wheel steers, and pushing the joystick forward or back drives.</p>
           <dl className="joyride-summary">
             <div><dt>Problem</dt><dd>Racing games played on a keyboard don’t feel like driving.</dd></div>
-            <div><dt>My role</dt><dd>Solo builder: concept, cabinet design and laser cutting, electronics and soldering, Arduino integration and calibration.</dd></div>
             <div><dt>Outcome</dt><dd>A working, playable cabinet with three game worlds, demoed in class.</dd></div>
           </dl>
           <figure className="joyride-video">
@@ -57,7 +56,6 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
               <source src={`${assets}/demo.mp4`} type="video/mp4" />
               Your browser does not support video playback. <a href={`${assets}/demo.mp4`}>Download the clip</a>.
             </video>
-            <figcaption>Playing the Grand Prix world with the wheel and joystick.</figcaption>
           </figure>
 
           <section>
@@ -107,7 +105,7 @@ export function JoyrideCaseStudy({ onClose }: { onClose: () => void }) {
           .joyride-btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 999px; background: #d93a36; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .2s, box-shadow .2s; }
           .joyride-btn.secondary { background: var(--line); color: var(--primary); }
           .joyride-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
-          .joyride-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 0; }
+          .joyride-summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 22px 0 0; }
           .joyride-summary div { padding: 14px 16px; border-radius: 14px; background: var(--line); }
           .joyride-summary dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
           .joyride-summary dd { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
