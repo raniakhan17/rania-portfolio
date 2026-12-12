@@ -10,7 +10,6 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, onClick, size = 'featured' }: ProjectCardProps) {
-  const outcomes = project.outcomes ?? [];
   return (
     <article className={cn('card', size === 'compact' && 'card-compact')}>
       <button
@@ -27,14 +26,6 @@ export function ProjectCard({ project, onClick, size = 'featured' }: ProjectCard
           <em> • {project.category}</em>
         </span>
       </button>
-
-      {outcomes.length > 0 ? (
-        <div className="outcome-chips" aria-label="Outcomes">
-          {outcomes.map((outcome) => (
-            <span className="outcome-chip" key={outcome}>{outcome}</span>
-          ))}
-        </div>
-      ) : null}
 
       <p className="caption">{project.description}</p>
     </article>

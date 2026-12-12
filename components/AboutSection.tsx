@@ -1,4 +1,5 @@
 import SkillsSection from '@/components/SkillsSection';
+import { PressCards } from '@/components/PressCards';
 import { CalendarDays, Mail, Linkedin } from 'lucide-react';
 import { experiences, honors } from '@/lib/portfolio-data';
 
@@ -179,11 +180,12 @@ export function AboutSection() {
             <div className="about-section-heading">
               <h2>Honors & Awards</h2>
               <p>
-                A few recognition moments from innovation, service, and
+                Recognition, press and milestones from innovation, service, and
                 entrepreneurship.
               </p>
             </div>
 
+            <div className="honors-content">
             <div className="honors-condensed-list">
               {honors.map(([title, description]) => (
                 <p key={title}>
@@ -191,6 +193,9 @@ export function AboutSection() {
                   <span>{description}</span>
                 </p>
               ))}
+            </div>
+
+            <PressCards />
             </div>
           </section>
 

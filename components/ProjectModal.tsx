@@ -208,6 +208,10 @@ export function ProjectModal({ project: sourceProject, onClose }: ProjectModalPr
                   )}
                 </figure>
               ))}
+              <figure style={{ margin: '8px 0 0', padding: '22px 26px', borderLeft: '3px solid var(--muted)', borderRadius: '0 14px 14px 0', background: 'var(--line)' }}>
+                <blockquote style={{ margin: 0, fontSize: 18, lineHeight: 1.5 }}>“They are impressively articulate about their business and their mission.”</blockquote>
+                <figcaption style={{ marginTop: 10, fontSize: 13, color: 'var(--muted)' }}>Bradley Elledge, volunteer mentor, Frisco Young Entrepreneurs Academy, in <cite>Frisco Style</cite></figcaption>
+              </figure>
             </section>
           )}
 

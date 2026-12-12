@@ -10,7 +10,6 @@ import PatentRow from '@/components/PatentRow';
 import ConsultingPanels from '@/components/ConsultingPanels';
 import Reveal from '@/components/Reveal';
 import { CaseGlance } from '@/components/CaseGlance';
-import { PressSection } from '@/components/PressSection';
 import type { WorksWheelItem } from '@/components/ui/works-wheel';
 
 const GLAMOR: Project = {
@@ -332,32 +331,16 @@ export function ProjectsSection() {
 
         <Reveal>
           <div className="grid portfolio-builds-grid">
-            {featuredBuilds.map((project) => (
+            {[...featuredBuilds, ...moreBuilds].map((project) => (
               <ProjectCard
                 key={project.title}
                 project={project}
                 onClick={setActiveProject}
-              />
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal>
-          <p className="more-builds-label">More projects</p>
-          <div className="grid portfolio-builds-grid compact-builds-grid">
-            {moreBuilds.map((project) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                onClick={setActiveProject}
-                size="compact"
               />
             ))}
           </div>
         </Reveal>
       </section>
-
-      <PressSection />
 
       <style jsx global>{`
         #projects .portfolio-builds-grid .build-xr img { transform: scale(1.45); transform-origin: center; }

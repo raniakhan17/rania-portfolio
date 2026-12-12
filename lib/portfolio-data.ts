@@ -373,8 +373,14 @@ export const communities = [
 ];
 
 export const honors = [
+  ['Top Young Innovator', 'Recognized at the Texas State Capitol for Innovation Day 2025.'],
+  ['US Patent Granted', 'SHIP helmet impact detection system, US 12813550 B2.'],
+  ['Patent Published', 'AIMS armed-intrusion security system, reviewed by the US Department of Defense.'],
   ['Conrad Innovator', 'Global innovation recognition for Drone Defense.'],
+  ['1st Place, AI4Good Hackathon', 'Promptly, a browser extension for clearer, more efficient AI prompts.'],
+  ['Funded, Mosaic Case Competition', 'Claude9, an enterprise launch layer for AI products.'],
+  ['$25K Patent Grant', 'Aeris, a low-cost e-nose for early Parkinson’s screening. Also selected for the IYA Venture Showcase.'],
+  ['$15K USC OORI Grant', 'HaptiQ, a haptic assistive device for Parkinson’s.'],
   ['Gold Presidential Volunteer Service Award', '250+ service hours teaching invention and innovation.'],
   ['Featured Entrepreneur', 'Restart featured in Frisco Style and Lifestyle Frisco.'],
-  ['Top Young Innovator', 'Recognized at the Texas State Capitol for Innovation Day 2025.'],
 ];
