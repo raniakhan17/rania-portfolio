@@ -353,20 +353,6 @@ export function ProjectsSection() {
         @keyframes consultingTextRoll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
         @media (prefers-reduced-motion: reduce) { #projects .consulting-roll-heading.is-visible .consulting-roll-track { animation: none; } }
 
-        #projects .outcome-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 2px; }
-        #projects .outcome-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: #b45309; background: rgba(245, 158, 11, .12); border: 1px solid rgba(245, 158, 11, .28); }
-        #projects .outcome-chip::before { content: '★'; font-size: 9px; }
-        .dark #projects .outcome-chip { color: #fbbf24; background: rgba(251, 191, 36, .1); border-color: rgba(251, 191, 36, .25); }
-        #projects .more-builds-label { margin: 44px 0 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-        #projects .compact-builds-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; column-gap: 18px !important; row-gap: 22px !important; }
-        #projects .compact-builds-grid .card { gap: 10px; }
-        #projects .compact-builds-grid .media { border-radius: 14px; }
-        #projects .compact-builds-grid .pill { left: 10px !important; bottom: 10px !important; padding: 5px 9px !important; font-size: 11px; max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        #projects .compact-builds-grid .pill em { display: none; }
-        #projects .compact-builds-grid .caption { font-size: 13px !important; line-height: 1.55 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        #projects .compact-builds-grid .outcome-chip { font-size: 10.5px; padding: 3px 8px; }
-        @media (max-width: 1000px) { #projects .compact-builds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
-        @media (max-width: 700px) { #projects .compact-builds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         #projects .portfolio-builds-grid { display: grid; width: 100%; max-width: none; margin-inline: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; }
         @media (max-width: 1000px) {
           #projects .portfolio-builds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

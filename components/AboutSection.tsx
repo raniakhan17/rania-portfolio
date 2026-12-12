@@ -1,7 +1,7 @@
 import SkillsSection from '@/components/SkillsSection';
-import { PressCards } from '@/components/PressCards';
+import { HonorsCarousel } from '@/components/HonorsCarousel';
 import { CalendarDays, Mail, Linkedin } from 'lucide-react';
-import { experiences, honors } from '@/lib/portfolio-data';
+import { experiences } from '@/lib/portfolio-data';
 
 const experienceLogoImages: Record<string, string> = {
   GT: '/images/embedded/about-section-1.png',
@@ -185,18 +185,7 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="honors-content">
-            <div className="honors-condensed-list">
-              {honors.map(([title, description]) => (
-                <p key={title}>
-                  <strong>{title}</strong>
-                  <span>{description}</span>
-                </p>
-              ))}
-            </div>
-
-            <PressCards />
-            </div>
+            <HonorsCarousel />
           </section>
 
           <section

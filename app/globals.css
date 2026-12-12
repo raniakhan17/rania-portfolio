@@ -3212,13 +3212,6 @@ body input, body textarea, body [contenteditable="true"] { cursor: text !importa
 body button:disabled, body input:disabled { cursor: not-allowed !important; }
 body .glass-cursor { display: none !important; }
 
-/* Hero contact buttons */
-.hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; position: relative; z-index: 2; }
-.hero-links a { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.75); color: #374151; font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; backdrop-filter: blur(8px); transition: transform .2s, border-color .2s, background .2s; }
-.hero-links a:hover { transform: translateY(-2px); border-color: currentColor; }
-.hero-links a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.dark .hero-links a { background: rgba(20,20,20,.75); border-color: #2a2a2a; color: #e5e5e5; }
-@media (prefers-reduced-motion: reduce) { .hero-links a { transition: none; } .hero-links a:hover { transform: none; } }
 
 /* Case study at-a-glance block */
 .case-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 6px; }
@@ -3226,6 +3219,5 @@ body .glass-cursor { display: none !important; }
 .case-glance dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .case-glance dd { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
 .case-glance ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.case-glance li::before { content: '★ '; color: #d97706; font-size: 11px; }
-.dark .case-glance li::before { color: #fbbf24; }
+.case-glance li::before { content: '· '; color: var(--muted); }
 .modal-process .overview-eyebrow { font-size: 11px; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; }
