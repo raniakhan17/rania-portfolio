@@ -1,5 +1,5 @@
 import SkillsSection from '@/components/SkillsSection';
-import { HonorsCarousel } from '@/components/HonorsCarousel';
+import { HonorsList } from '@/components/HonorsList';
 import { CalendarDays, Mail, Linkedin } from 'lucide-react';
 import { experiences } from '@/lib/portfolio-data';
 
@@ -180,12 +180,12 @@ export function AboutSection() {
             <div className="about-section-heading">
               <h2>Honors & Awards</h2>
               <p>
-                Recognition, press and milestones from innovation, service, and
+                A few recognition moments from innovation, service, and
                 entrepreneurship.
               </p>
             </div>
 
-            <HonorsCarousel />
+            <HonorsList />
           </section>
 
           <section
