@@ -42,11 +42,11 @@ export function PhotoboothCaseStudy({ onClose }: { onClose: () => void }) {
       <article className="modal-card photobooth-case" ref={card}>
         <button className="modal-close" type="button" ref={close} onClick={onClose} aria-label="Close Photobooth">×</button>
         <div className="modal-content">
+          <figure className="photobooth-intro"><video autoPlay muted loop playsInline controls preload="metadata" poster={`${assets}/intro-poster.jpg`} aria-label="Photobooth capturing a portrait and printing it"><source src={`${assets}/intro.mp4`} type="video/mp4" />Your browser does not support video playback.</video></figure>
           <p className="modal-kicker">Physical Computing · Product Design</p>
           <h2 id="photobooth-title">Photobooth</h2>
           <div className="modal-tags"><span>3D Modeling</span><span>Digital Fabrication</span><span>Interaction Design</span><span>Physical Computing</span></div>
           <p className="modal-description">A compact photobooth that turns a quick portrait into a tangible keepsake. The experience pairs a digital capture interface with a custom enclosure, physical controls, and a front-facing print tray, bringing the familiar ritual of a photo booth into a tabletop format.</p>
-          <figure><img src={`${assets}/cover.jpg`} alt="Finished white Photobooth with laptop interface and printed portrait keepsakes" /></figure>
           <section>
             <p className="photobooth-eyebrow">01 / MODEL THE EXPERIENCE</p>
             <h3>Design around the photo-taking ritual</h3>
@@ -68,6 +68,8 @@ export function PhotoboothCaseStudy({ onClose }: { onClose: () => void }) {
         </div>
         <style jsx>{`
           .photobooth-case section { margin-top: 36px; }
+          .photobooth-intro { margin: 0 0 24px !important; }
+          .photobooth-intro video { display: block; width: 100%; border-radius: 16px; background: #111; }
           .photobooth-case h3 { margin: 8px 0 14px; font-size: 23px; line-height: 1.3; }
           .photobooth-case section p { font-size: 15px; line-height: 1.8; }
           .photobooth-eyebrow { font-size: 11px !important; letter-spacing: .1em; color: var(--muted); }
