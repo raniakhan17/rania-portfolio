@@ -13,7 +13,7 @@ import { CaseGlance } from '@/components/CaseGlance';
 import type { WorksWheelItem } from '@/components/ui/works-wheel';
 
 const GLAMOR: Project = {
-  title: 'AI Communication Assistant',
+  title: 'Wave',
   category: 'AI & Accessibility',
   description: 'Developing a patient-facing AI application combining lip-reading and personalized voice cloning to help laryngectomy patients communicate in their own voice after surgery.',
   process: 'Product Development and Researcher — Georgia Institute of Technology GLAMOR Lab (PI: Dr. Jesse Thomason). Building a patient-facing application integrating lip-reading and personalized voice cloning. Contributing to a clinical research paper and supporting patient validation with an ENT physician at the Keck School of Medicine. Research and validation are ongoing.',
@@ -269,21 +269,13 @@ export function ProjectsSection() {
     links: [...(project.links ?? []).filter((link) => /video|demo/i.test(link.label)), { label: 'View prototype', href: 'https://www.figma.com/proto/iJ87F4XXYLbbNgmHeXtWXj/PROMPTLY?node-id=0-1&t=aBOtCvL2pd8GKlez-1' }],
   } : project);
   const visibleBuilds = updatedBuilds.filter((project) => project.category !== 'Consulting' && project.title !== 'Sustainable Innovative House' && project.title.toLowerCase() !== 'haptiq' && !['glamor lab', 'ai communication assistant'].includes(project.title.toLowerCase()));
-  const selectedBuilds = [
-    ...visibleBuilds.filter((project) => !['17 degrees', 'restart', 'rewind', 'does scrolling tell the whole story?'].includes(project.title.trim().toLowerCase())),
-    GLAMOR,
-    HAPTIQ,
-    ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === '17 degrees'),
-    ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === 'restart'),
-    ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === 'does scrolling tell the whole story?'),
-    ...visibleBuilds.filter((project) => project.title.trim().toLowerCase() === 'rewind'),
+  const buildOrder = ['echo', 'aeris', 'promptly', 'wave', 'claude9', 'drone defense', 'xr fitness trainer', 'halo', 'restart', 'does scrolling tell the whole story?', '17 degrees', 'haptiq'];
+  const allBuilds = [...visibleBuilds, GLAMOR, HAPTIQ];
+  const key = (project: Project) => project.title.trim().toLowerCase();
+  const orderedBuilds = [
+    ...buildOrder.map((title) => allBuilds.find((project) => key(project) === title)).filter((project): project is Project => Boolean(project)),
+    ...allBuilds.filter((project) => !buildOrder.includes(key(project))),
   ];
-
-  const featuredTitles = ['echo', 'aeris', 'promptly', 'claude9', 'ai communication assistant', 'haptiq'];
-  const featuredBuilds = featuredTitles
-    .map((title) => selectedBuilds.find((project) => project.title.trim().toLowerCase() === title))
-    .filter((project): project is Project => Boolean(project));
-  const moreBuilds = selectedBuilds.filter((project) => !featuredTitles.includes(project.title.trim().toLowerCase()));
 
   return (
     <section className="panel active" id="projects">
@@ -331,7 +323,7 @@ export function ProjectsSection() {
 
         <Reveal>
           <div className="grid portfolio-builds-grid">
-            {[...featuredBuilds, ...moreBuilds].map((project) => (
+            {orderedBuilds.map((project) => (
               <ProjectCard
                 key={project.title}
                 project={project}

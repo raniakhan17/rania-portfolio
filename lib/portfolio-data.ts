@@ -155,8 +155,6 @@ export const builds: Project[] = [
   },
   {
     title: '17 Degrees',
-  outcomes: ['Thousands of sales'],
-  problem: 'Building a global e-commerce business from the ground up.',
   links: [],
   tags: ['E-Commerce'],
     image: '/images/projects/seventeen-degrees.png',

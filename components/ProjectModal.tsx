@@ -169,7 +169,7 @@ export function ProjectModal({ project: sourceProject, onClose }: ProjectModalPr
             </section>
           )}
 
-          {['ai communication assistant', 'glamor lab'].includes(project.title.trim().toLowerCase()) && (
+          {['wave', 'ai communication assistant', 'glamor lab'].includes(project.title.trim().toLowerCase()) && (
             <div className="communication-story">
               <section><p className="communication-eyebrow">CURRENT WORK / PATIENT USE</p><h3>Preparing for real patient use</h3><p>We’re refining the prototype with an ENT surgeon at the Keck School of Medicine for upcoming use with patients undergoing laryngectomy. Patients will test the app and provide feedback to help us improve the experience around their communication needs.</p></section>
               <section><p className="communication-eyebrow">01 / RECORD &amp; REVIEW</p><h3>Begin with a silent phrase</h3><p>The prototype guides the patient from the home screen into camera recording, then gives them a chance to review the clip before continuing.</p>
