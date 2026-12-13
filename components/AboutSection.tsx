@@ -2,6 +2,7 @@ import SkillsSection from '@/components/SkillsSection';
 import { HonorsList } from '@/components/HonorsList';
 import { CalendarDays, Mail, Linkedin } from 'lucide-react';
 import { experiences } from '@/lib/portfolio-data';
+import type { ReactNode } from 'react';
 
 const experienceLogoImages: Record<string, string> = {
   GT: '/images/embedded/about-section-1.png',
@@ -20,7 +21,7 @@ const communityLogoImages: Record<string, string> = {
   MAIA: '/images/about/maia-logo.png',
 };
 
-export function AboutSection() {
+export function AboutSection({ beforeNotes }: { beforeNotes?: ReactNode } = {}) {
   return (
     <section className="panel" id="about">
       <div className="about-page-shell">
@@ -32,6 +33,7 @@ export function AboutSection() {
           <a href="#about-skills">Skills</a>
           <a href="#about-honors">Honors & Awards</a>
           <a href="#about-community">Communities</a>
+          {beforeNotes ? <a href="#about-design">Design & Experiments</a> : null}
           <a href="#about-notes">Notes</a>
         </aside>
 
@@ -496,6 +498,8 @@ export function AboutSection() {
               </article>
             </div>
           </section>
+
+          {beforeNotes}
 
           <section className="about-section sticky-notes-section" id="about-notes">
             <div className="about-section-heading">

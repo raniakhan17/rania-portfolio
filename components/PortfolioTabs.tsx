@@ -94,7 +94,7 @@ function DesignSlider() {
     track.current?.scrollBy({ left: direction * 324, behavior: reduced ? 'auto' : 'smooth' });
   }
   return (
-    <section className="panel active design-archive" aria-labelledby="design-archive-title">
+    <section className="panel active design-archive" id="about-design" aria-labelledby="design-archive-title">
       <div className="archive-heading">
         <div className="section-title"><p>explorations</p><h2 id="design-archive-title">Design & Experiments</h2></div>
         <div className="archive-controls">
@@ -152,7 +152,7 @@ function DesignSlider() {
           .experiment-strip { overflow-x: auto; }
           .experiment-group[aria-hidden="true"] { display: none; }
         }
-        .design-archive { padding-top: 16px; padding-bottom: 48px; }
+        .design-archive { padding: 16px 0 48px; }
         .archive-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
         .archive-heading .section-title { margin-bottom: 0; }
         .archive-controls { display: flex; gap: 8px; }
@@ -187,8 +187,8 @@ export function PortfolioTabs() {
         </div>
       </section>
       <div className="rule" aria-hidden="true" />
-      {activeTab === 'Projects' && <><ProjectsSection /><DesignSlider /></>}
-      {activeTab === 'About' && <AboutSection />}
+      {activeTab === 'Projects' && <ProjectsSection />}
+      {activeTab === 'About' && <AboutSection beforeNotes={<DesignSlider />} />}
     </>
   );
 }
