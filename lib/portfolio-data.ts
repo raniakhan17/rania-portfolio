@@ -193,19 +193,6 @@ export const builds: Project[] = [
   process: 'Innovative sustainable house for refugees and unhoused individuals. The model is designed in a compact and modular way, adaptable to various environments and climates. The interior layout is optimized for functionality and comfort, with a flexible modular design that can be tailored to different family sizes and needs. The duplex model includes a community garden and shared space that promotes social interaction and community building, creating affordable, accessible, and sustainable housing.',
   },
   {
-    title: 'Rewind',
-  outcomes: ['1st place'],
-  links: [
-    { label: 'View project', href: 'https://drive.google.com/file/d/1ApsRx0uram8_-69UeTRWuK-xYw1lC5m8/view?usp=sharing' }
-  ],
-  tags: [],
-    image: '/images/projects/rewind.png',
-    category: 'Spatial Computing',
-    variant: 'build-rewind',
-  description: 'A community-driven film and TV discovery platform.',
-  process: 'A community-driven film and TV discovery platform. Won 1st place.',
-  },
-  {
     title: 'Halo',
   problem: 'People living with chronic illness and neurodegenerative conditions need support for cognitive function in the moment, not just at appointments.',
   links: [
