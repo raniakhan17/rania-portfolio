@@ -6,12 +6,8 @@ import { honors } from '@/lib/portfolio-data';
 
 const honorImages: Record<string, string> = {
   'Top Young Innovator': '/images/press/texas-capitol.jpg',
-  'US Patent Granted': '/images/projects/ship.png',
-  'Patent Published': '/images/projects/aims.png',
   'Conrad Innovator': '/images/projects/drone-defense.png',
   '1st Place, AI4Good Hackathon': '/images/projects/promptly.png',
-  'Funded, Mosaic Case Competition': '/images/projects/claude9.png',
-  '$25K Patent Grant': '/images/projects/aeris.png',
   'Featured Entrepreneur': '/images/press/frisco-style-access-granted.jpg',
 };
 
