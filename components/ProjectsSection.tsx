@@ -76,7 +76,7 @@ const echoFigures = [{"src": "/images/embedded/projects-section-8.jpg", "caption
 
 const aerisFigures = [{"src": "/images/embedded/projects-section-13.jpg", "caption": "The earlier-screening opportunity"}, {"src": "/images/embedded/projects-section-14.jpg", "caption": "Aeris device concept"}, {"src": "/images/embedded/projects-section-15.jpg", "caption": "Proposed sampling and results experience"}, {"src": "/images/embedded/projects-section-16.jpg", "caption": "Research rationale for sebum-derived chemical signatures"}, {"src": "/images/embedded/projects-section-17.jpg", "caption": "Research context summarized in the pitch materials"}];
 
-function AimsCaseStudy({ project, onClose }: { project: Project; onClose: () => void }) {
+export function AimsCaseStudy({ project, onClose }: { project: Project; onClose: () => void }) {
   const isShip = project.title === 'SHIP';
   const isEcho = project.title === 'Echo';
   const isAeris = project.title === 'Aeris';
