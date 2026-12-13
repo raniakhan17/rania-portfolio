@@ -1,6 +1,6 @@
 import SkillsSection from '@/components/SkillsSection';
 import { HonorsList } from '@/components/HonorsList';
-import { StoryTimeline } from '@/components/StoryTimeline';
+import { StoryTicker } from '@/components/StoryTicker';
 import { CalendarDays, Mail, Linkedin } from 'lucide-react';
 import { experiences } from '@/lib/portfolio-data';
 import type { ReactNode } from 'react';
@@ -30,7 +30,6 @@ export function AboutSection({ beforeNotes }: { beforeNotes?: ReactNode } = {}) 
           <a className="active" href="#about-hi">
             Origin
           </a>
-          <a href="#about-story">Story</a>
           <a href="#about-experience">Experience</a>
           <a href="#about-skills">Skills</a>
           <a href="#about-honors">Honors & Awards</a>
@@ -71,6 +70,7 @@ export function AboutSection({ beforeNotes }: { beforeNotes?: ReactNode } = {}) 
                   inventions and founding a nonprofit, I’ve always been driven to
                   build with purpose.
                 </p>
+                <StoryTicker />
                 <p>
                   Now, at USC’s Iovine and Young Academy, I’m expanding that
                   vision through human-centered design and interdisciplinary
@@ -113,8 +113,6 @@ export function AboutSection({ beforeNotes }: { beforeNotes?: ReactNode } = {}) 
               </div>
             </div>
           </section>
-
-          <StoryTimeline />
 
           <section className="about-section" id="about-experience">
             <div className="about-section-heading">
