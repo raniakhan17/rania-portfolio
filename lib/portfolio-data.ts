@@ -57,7 +57,7 @@ export const builds: Project[] = [
     title: 'Echo',
   outcomes: ['LvlUp Ventures funding', '$1K USC MAIA grant'],
   links: [
-    { label: 'View deck', href: 'https://drive.google.com/file/d/1zdS1QHoX4W8jVacJ3-A6gpdyKE8bv4av/view?usp=sharing' },
+    { label: 'View deck', href: 'https://www.figma.com/deck/GuslBV5QGkGHqNiJFCSKle/FINAL-Echo-Launch-Strategy-Presentation?node-id=0-1&t=7VH0GMwsFkH7J3KX-1' },
     { label: 'View demo', href: 'https://www.youtube.com/watch?v=2yUzdfJs4fU' }
   ],
   tags: ['Wearable', 'AI', 'Accessibility'],
