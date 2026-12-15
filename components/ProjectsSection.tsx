@@ -33,7 +33,7 @@ const HAPTIQ: Project = {
   process: 'Led product and go-to-market strategy for a Parkinson’s haptic assistive device, securing partnerships and a $15K USC OORI grant.',
   variant: 'build-haptiq',
   outcomes: ['$15K USC OORI grant', 'Partnerships secured'],
-  problem: 'People living with Parkinson’s need assistive support that fits into daily life.',
+  problem: 'Freezing of gait can stop people with Parkinson’s mid-step, and most cueing tools aren’t discreet or hands-free.',
   tags: ['Product Strategy', 'Go-to-Market', 'HealthTech', '$15K USC OORI Grant'],
   image: '/images/embedded/projects-section-2.jpg',
 };

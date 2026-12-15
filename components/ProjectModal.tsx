@@ -151,6 +151,31 @@ export function ProjectModal({ project: sourceProject, onClose }: ProjectModalPr
                 .claude-eyebrow { font-size: 11px !important; letter-spacing: .1em; color: var(--muted); }
               `}</style>
             </div>
+          ) : project.title.trim().toLowerCase() === 'haptiq' ? (
+            <div className="haptiq-story">
+              <section><p className="haptiq-eyebrow">01 / THE PROBLEM</p><h3>When your feet stop and won’t start again</h3><p>Many people with Parkinson’s experience freezing of gait: sudden moments, often in doorways, turns or crowded spaces, when their feet feel stuck to the floor. A rhythmic cue can help the body start moving again, but most cueing tools are visible, awkward to carry, or need both hands at exactly the moment balance is at risk.</p></section>
+              <section><p className="haptiq-eyebrow">02 / THE PRODUCT</p><h3>A discreet haptic cue, one tap away</h3><p>HaptiQ is a small wearable that clips under clothing. When a freeze starts, one tap delivers a vibration cue that helps the wearer restart their step, without anyone around them noticing.</p></section>
+              <figure className="haptiq-figure"><img src="/images/projects/haptiq/device.jpg" alt="HaptiQ wearable render with callouts: one-tap activation, LED for pairing and status, vibration motor housing, low-profile clip worn under clothing" loading="lazy" /><figcaption>HaptiQ device design</figcaption></figure>
+              <section><p className="haptiq-eyebrow">03 / DESIGN DECISIONS</p><h3>Every detail built around the moment of a freeze</h3><ul>
+                <li><strong>One-tap activation.</strong> The button sits on the top edge, where it can be found by feel without looking down.</li>
+                <li><strong>Vibration motor housing.</strong> The motor sits in the back housing, against the body, so the haptic cue is strong enough to feel through movement.</li>
+                <li><strong>LED for pairing and status.</strong> A simple light makes onboarding and syncing with the companion app easy to read at a glance.</li>
+                <li><strong>Low-profile clip.</strong> Worn under clothing, the device stays discreet, so using it never singles someone out.</li>
+              </ul></section>
+              <section><p className="haptiq-eyebrow">04 / MY ROLE</p><h3>Product and go-to-market</h3><p>I led product and go-to-market strategy: shaping who HaptiQ is for and what it needs to do, and building the path to reach patients through partnerships.</p></section>
+              <section><p className="haptiq-eyebrow">05 / OUTCOME</p><h3>Funded and partnered</h3><p>HaptiQ received a $15K grant from USC’s Office of Research and Innovation (OORI) and secured partnerships to support its development.</p></section>
+              <style jsx>{`
+                .haptiq-story section { margin-top: 30px; }
+                .haptiq-figure { margin: 22px 0 8px; }
+                .haptiq-figure img { display: block; width: 100%; height: auto; border-radius: 14px; }
+                .haptiq-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+                .haptiq-story h3 { margin: 8px 0 12px; font-size: 22px; line-height: 1.3; }
+                .haptiq-story p, .haptiq-story li { font-size: 15px; line-height: 1.75; }
+                .haptiq-story ul { padding-left: 20px; }
+                .haptiq-story li { margin-bottom: 8px; }
+                .haptiq-eyebrow { font-size: 11px !important; letter-spacing: .1em; color: var(--muted); }
+              `}</style>
+            </div>
           ) : project.title.trim().toLowerCase() !== 'rewind' && project.process && project.process.trim() !== project.description.trim() ? <div className="modal-process"><p className="overview-eyebrow">01 / OVERVIEW</p><p>{project.process}</p></div> : null}
 
           {project.title.trim().toLowerCase() === 'halo' && (
