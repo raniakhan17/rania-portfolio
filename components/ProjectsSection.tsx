@@ -374,7 +374,10 @@ export function ProjectsSection() {
       <style jsx global>{`
         #projects .more-builds { margin-top: 64px; }
         #projects .more-builds-label { margin: 0 0 18px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-        #projects .more-builds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 20px !important; max-width: 880px !important; }
+        #projects .more-builds-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; column-gap: 18px !important; }
+        #projects .more-builds-grid .pill { max-width: calc(100% - 28px); overflow: hidden; font-size: 12.5px; }
+        #projects .more-builds-grid .pill b { max-width: 100%; }
+        @media (max-width: 1100px) { #projects .more-builds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
         #projects .more-builds-grid .pill em { display: none; }
         #projects .more-builds-grid .pill b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; display: inline-block; vertical-align: bottom; }
         #projects .more-builds-grid .caption { font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
