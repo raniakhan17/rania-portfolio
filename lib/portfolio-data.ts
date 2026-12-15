@@ -41,14 +41,14 @@ export const patents: Project[] = [
   process: 'Head collision severity detection and risk prediction system.',
   },
   {
-    title: 'Touchless Sanitation',
+    title: 'Compact Rapid Sanitation Device',
   links: [],
   tags: [],
-    image: '/images/projects/touchless-sanitation.png',
+    image: '/images/projects/sanitation-coming-soon.png',
     category: 'Patent Filed',
     variant: 'patent-three',
-  description: 'Compact rapid disinfection device.',
-  process: 'Compact rapid disinfection device.',
+  description: 'Coming soon.',
+  process: 'Technical details are being kept private to protect the project’s intellectual property.',
   },
 ];
 

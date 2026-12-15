@@ -57,7 +57,7 @@ const CASE_OUTCOMES: Record<string, string[]> = {
 const PATENTS: WorksWheelItem[] = [
   { title: 'AIMS', image: '/images/projects/aims.png', tag: 'Patent Published', description: 'An active security system that protects public spaces from armed intruders and firearms.' },
   { title: 'SHIP', image: '/images/projects/ship-cover.png', tag: 'Patent Granted', description: 'Helmet-integrated impact sensing that compares external and reactive forces and tracks cumulative impact exposure.' },
-  { title: 'Touchless Sanitation', image: '/images/projects/touchless-sanitation.png', tag: 'Patent Filed', description: 'Compact rapid disinfection device.' },
+  { title: 'Compact Rapid Sanitation Device', image: '/images/projects/sanitation-coming-soon.png', tag: 'Patent Filed', description: 'Coming soon. Technical details are being kept private to protect the project’s intellectual property.' },
 ];
 
 const CONSULTING: WorksWheelItem[] = [
@@ -270,10 +270,10 @@ export function ProjectsSection() {
     category: 'Patent Granted',
     tags: ['Patent Granted', 'Impact Sensing', 'Embedded Systems', 'Risk Analysis'],
     description: 'A helmet-integrated sensing concept comparing external and reactive forces to estimate impact risk and track cumulative exposure.',
-  } : project.title === 'Touchless Sanitation' ? {
+  } : project.title === 'Compact Rapid Sanitation Device' ? {
     ...project,
-    category: 'Patent Pending',
-    description: 'More details coming soon.',
+    category: 'Patent Filed',
+    description: 'Coming soon.',
     process: 'Technical details are being kept private to protect the project’s intellectual property.',
   } : project);
 
