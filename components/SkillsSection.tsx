@@ -28,7 +28,6 @@ export default function SkillsSection() {
                 </svg>
                 <span className="ssf-sheet ssf-sheet-back" />
                 <span className="ssf-paper">
-                  <span className="ssf-paper-count">{group.skills.length} skills</span>
                   {group.skills.slice(0, 3).map((skill) => (
                     <span className="ssf-paper-text" key={skill}>{skill}</span>
                   ))}
