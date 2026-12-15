@@ -56,7 +56,7 @@ const CASE_OUTCOMES: Record<string, string[]> = {
 
 const PATENTS: WorksWheelItem[] = [
   { title: 'AIMS', image: '/images/projects/aims.png', tag: 'Patent Published', description: 'An active security system that protects public spaces from armed intruders and firearms.' },
-  { title: 'SHIP', image: '/images/projects/ship.png', tag: 'Patent Granted', description: 'Helmet-integrated impact sensing that compares external and reactive forces and tracks cumulative impact exposure.' },
+  { title: 'SHIP', image: '/images/projects/ship-cover.png', tag: 'Patent Granted', description: 'Helmet-integrated impact sensing that compares external and reactive forces and tracks cumulative impact exposure.' },
   { title: 'Touchless Sanitation', image: '/images/projects/touchless-sanitation.png', tag: 'Patent Filed', description: 'Compact rapid disinfection device.' },
 ];
 

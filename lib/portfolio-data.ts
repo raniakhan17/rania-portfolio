@@ -34,7 +34,7 @@ export const patents: Project[] = [
     { label: 'View project', href: 'https://drive.google.com/file/d/1C-M0lk4FVylIYBEctA-6ESZwekN8hmro/view?usp=sharing' }
   ],
   tags: ['AI', 'Sports', 'Head Collision'],
-    image: '/images/projects/ship.png',
+    image: '/images/projects/ship-cover.png',
     category: 'Patent Granted',
     variant: 'patent-two',
   description: 'Head collision severity detection and risk prediction system.',
