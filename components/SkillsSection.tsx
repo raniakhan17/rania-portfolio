@@ -20,32 +20,20 @@ export default function SkillsSection() {
       </header>
       <div className="ssf-grid">
         {skillGroups.map((group) => {
-          const Icon = group.icon;
           return (
             <article className="ssf-card" key={group.title} tabIndex={0}>
               <div className="ssf-folder" aria-hidden="true">
                 <svg className="ssf-back" viewBox="0 0 200 150" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="ssfBack" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stopColor="#7cbcf5" />
-                      <stop offset="1" stopColor="#4a9be8" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M18 0h46c5 0 8.6 1.8 11.4 5.4L84 16h98c9.9 0 18 8.1 18 18v98c0 9.9-8.1 18-18 18H18c-9.9 0-18-8.1-18-18V18C0 8.1 8.1 0 18 0z" fill="url(#ssfBack)" />
+                  <path d="M10 6c0-3.3 2.7-6 6-6h44c4 0 6.6 1.6 9.2 4.6L77 14h107c5.5 0 10 4.5 10 10v116H10V6z" fill="#8dbfe6" />
                 </svg>
-                <span className="ssf-paper ssf-paper-0">
-                  <span className="ssf-paper-text">{group.skills[0]}</span>
-                  <span className="ssf-line" /><span className="ssf-line" /><span className="ssf-line short" />
+                <span className="ssf-sheet ssf-sheet-back" />
+                <span className="ssf-paper">
+                  <span className="ssf-paper-count">{group.skills.length} skills</span>
+                  {group.skills.slice(0, 3).map((skill) => (
+                    <span className="ssf-paper-text" key={skill}>{skill}</span>
+                  ))}
                 </span>
-                <span className="ssf-paper ssf-paper-1">
-                  <span className="ssf-paper-text">{group.skills[1]}</span>
-                  <span className="ssf-line" /><span className="ssf-line" /><span className="ssf-line short" />
-                </span>
-                <span className="ssf-front">
-                  <span className="ssf-front-icon"><Icon size={22} strokeWidth={1.8} /></span>
-                  <span className="ssf-front-meta">{group.skills.length} skills</span>
-                  <span className="ssf-front-rule" /><span className="ssf-front-rule" />
-                </span>
+                <span className="ssf-front" />
               </div>
               <h3 className="ssf-title">{group.title}</h3>
               <p className="ssf-list">{group.skills.map((skill, i) => <span key={skill}><span className="ssf-item">{skill}{i < group.skills.length - 1 ? ' ·' : ''}</span>{i < group.skills.length - 1 ? ' ' : ''}</span>)}</p>
@@ -66,55 +54,52 @@ export default function SkillsSection() {
 
         .ssf-card {
           display: flex; flex-direction: column; align-items: center; min-width: 0;
-          padding: 22px 14px 20px; border-radius: 26px; background: transparent; outline: none;
+          padding: 40px 14px 20px; border-radius: 26px; background: transparent; outline: none;
           transition: background .3s ease;
         }
         .ssf-card:hover, .ssf-card:focus-visible { background: rgba(17, 24, 39, .045); }
         :global(.dark) .ssf-card:hover, :global(.dark) .ssf-card:focus-visible { background: rgba(255, 255, 255, .06); }
 
         /* ---------- folder ---------- */
-        .ssf-folder { position: relative; width: 176px; max-width: 100%; aspect-ratio: 200 / 150; margin-bottom: 16px; }
-        .ssf-back { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 22px rgba(74, 155, 232, .28)); }
+        .ssf-folder { position: relative; width: 176px; max-width: 100%; aspect-ratio: 200 / 150; margin-bottom: 18px; perspective: 700px; }
+        .ssf-back { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-        .ssf-paper {
-          position: absolute; top: 9%; width: 52%; height: 62%; padding: 10px 10px;
-          display: flex; flex-direction: column; gap: 6px; background: #fff;
-          border-radius: 9px; box-shadow: 0 4px 14px rgba(15, 40, 80, .14);
-          transition: transform .55s cubic-bezier(.34, 1.35, .64, 1);
+        .ssf-sheet {
+          position: absolute; left: 9%; right: 9%; top: 12%; height: 40%;
+          background: #f4f6f8; border-radius: 3px;
         }
-        .ssf-paper-0 { left: 12%; transform: rotate(-7deg); z-index: 1; }
-        .ssf-paper-1 { right: 12%; transform: rotate(6deg) translateY(4px); z-index: 2; transition-delay: 40ms; }
-        .ssf-paper-text { font-size: 9px; line-height: 1.2; font-weight: 700; color: #4b5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ssf-line { display: block; height: 4px; width: 100%; border-radius: 3px; background: #e5e7eb; }
-        .ssf-line.short { width: 55%; }
-        .ssf-card:hover .ssf-paper-0, .ssf-card:focus-visible .ssf-paper-0 { transform: translate(-2px, -20px) rotate(-10deg); }
-        .ssf-card:hover .ssf-paper-1, .ssf-card:focus-visible .ssf-paper-1 { transform: translate(2px, -24px) rotate(8deg); }
+        .ssf-paper {
+          position: absolute; left: 10%; right: 10%; top: 11%; height: 62%; z-index: 1;
+          display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
+          background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+          border-radius: 3px; box-shadow: 0 -1px 0 rgba(0, 0, 0, .04);
+          transform: translateY(0); opacity: 1;
+          transition: transform .5s cubic-bezier(.34, 1.3, .64, 1);
+        }
+        .ssf-paper-count { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6aa6d8; opacity: 0; transition: opacity .3s ease .1s; }
+        .ssf-paper-text { font-size: 9.5px; line-height: 1.25; font-weight: 600; color: #4b5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .3s ease .1s; }
+        .ssf-card:hover .ssf-paper, .ssf-card:focus-visible .ssf-paper { transform: translateY(-42%); }
+        .ssf-card:hover .ssf-paper > span, .ssf-card:focus-visible .ssf-paper > span { opacity: 1; }
 
         .ssf-front {
-          position: absolute; left: 0; right: 0; bottom: 0; height: 70%; z-index: 3;
-          display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
-          padding: 0 16px 14px; border-radius: 16px; overflow: hidden;
-          background: linear-gradient(180deg, rgba(150, 202, 248, .78) 0%, rgba(92, 166, 238, .9) 100%);
-          border: 1px solid rgba(255, 255, 255, .5);
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 24px -10px rgba(40, 110, 200, .55);
-          backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3);
-          transform-origin: bottom center; transition: transform .5s cubic-bezier(.34, 1.3, .64, 1);
+          position: absolute; left: 5%; right: 3%; bottom: 0; top: 16%; z-index: 2;
+          border-radius: 4px 4px 3px 3px;
+          background: linear-gradient(180deg, #b3d4ee 0%, #a6cbe9 100%);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(90, 150, 205, .35), 0 6px 14px -8px rgba(60, 120, 180, .45);
+          transform-origin: bottom center;
+          transition: transform .5s cubic-bezier(.34, 1.3, .64, 1), background .3s ease;
         }
-        .ssf-card:hover .ssf-front, .ssf-card:focus-visible .ssf-front { transform: perspective(600px) rotateX(-14deg); }
-        .ssf-front-icon {
-          position: absolute; top: 50%; left: 50%; transform: translate(-50%, -62%);
-          color: rgba(255, 255, 255, .92); filter: drop-shadow(0 1px 1px rgba(30, 90, 170, .3));
+        .ssf-card:hover .ssf-front, .ssf-card:focus-visible .ssf-front {
+          transform: rotateX(-16deg) rotateZ(-1.2deg);
+          background: linear-gradient(180deg, #aacfeb 0%, #9bc4e6 100%);
         }
-        .ssf-front-meta { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .88); letter-spacing: .02em; }
-        .ssf-front-rule { display: block; height: 1px; background: rgba(255, 255, 255, .38); }
-        .ssf-front-rule + .ssf-front-rule { margin-top: 3px; }
 
         .ssf-title { margin: 0 0 6px; font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--primary, #111827); text-align: center; }
         .ssf-list .ssf-item { white-space: nowrap; }
         .ssf-list { margin: 0; max-width: 250px; font-size: 13px; line-height: 1.55; color: var(--muted, #6b7280); text-align: center; }
 
         @media (prefers-reduced-motion: reduce) {
-          .ssf-card, .ssf-front, .ssf-paper { transition: none; }
+          .ssf-card, .ssf-front, .ssf-paper, .ssf-paper > span { transition: none; }
         }
       `}</style>
     </section>
