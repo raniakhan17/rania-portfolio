@@ -70,10 +70,7 @@ export const builds: Project[] = [
   {
     title: 'Aeris',
   outcomes: ['$25K patent grant', 'IYA Venture Showcase'],
-  links: [
-    { label: 'View project', href: 'https://aeris-web-seven.vercel.app/' },
-    { label: 'View deck', href: 'https://docs.google.com/presentation/d/1NlNEKSAUaA9175SBm6sdMOWMa5FhjjInudskDqFa0KQ/edit?usp=sharing' }
-  ],
+  links: [],
   tags: ['HealthTech', 'AI', 'Parkinson’s'],
     image: '/images/projects/aeris.png',
     category: 'Health AI',
