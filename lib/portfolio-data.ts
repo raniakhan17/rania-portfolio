@@ -31,7 +31,6 @@ export const patents: Project[] = [
   {
     title: 'SHIP',
   links: [
-    { label: 'View granted patent', href: 'https://patents.google.com/patent/US12813550B2/en' },
     { label: 'View project', href: 'https://drive.google.com/file/d/1C-M0lk4FVylIYBEctA-6ESZwekN8hmro/view?usp=sharing' }
   ],
   tags: ['AI', 'Sports', 'Head Collision'],
