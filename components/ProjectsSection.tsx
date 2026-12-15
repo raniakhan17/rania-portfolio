@@ -286,14 +286,14 @@ export function ProjectsSection() {
   const buildOrder = ['echo', 'aeris', 'promptly', 'wave', 'claude9', 'drone defense', 'xr fitness trainer', 'halo', 'restart', 'does scrolling tell the whole story?', '17 degrees', 'haptiq'];
   const allBuilds = [...visibleBuilds, GLAMOR, HAPTIQ];
   const key = (project: Project) => project.title.trim().toLowerCase();
-  const moreTitles = ['does scrolling tell the whole story?', '17 degrees', 'halo'];
+  const moreTitles = ['does scrolling tell the whole story?', '17 degrees', 'halo', 'rewind', 'sustainable innovative house'];
   const orderedBuilds = [
     ...buildOrder.map((title) => allBuilds.find((project) => key(project) === title)).filter((project): project is Project => Boolean(project)),
     ...allBuilds.filter((project) => !buildOrder.includes(key(project))),
   ];
   const mainBuilds = orderedBuilds.filter((project) => !moreTitles.includes(key(project)));
-  const moreBuilds = ['does scrolling tell the whole story?', 'halo', '17 degrees']
-    .map((title) => orderedBuilds.find((project) => key(project) === title))
+  const moreBuilds = ['does scrolling tell the whole story?', 'halo', 'rewind', 'sustainable innovative house', '17 degrees']
+    .map((title) => updatedBuilds.find((project) => key(project) === title))
     .filter((project): project is Project => Boolean(project));
 
   return (

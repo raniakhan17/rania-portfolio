@@ -44,7 +44,7 @@ export function AboutSection({ beforeNotes }: { beforeNotes?: ReactNode } = {}) 
               <div className="about-heading-row">
                 <div className="about-real-photo-wrap about-heading-photo">
                   <img
-                    src="/images/about/rania-about.png"
+                    src="/images/about/rania-about.jpg"
                     alt="Rania Khan"
                     className="about-real-photo"
                   />
