@@ -1,6 +1,5 @@
 import SkillsSection from '@/components/SkillsSection';
 import { HonorsList } from '@/components/HonorsList';
-import { StoryTicker } from '@/components/StoryTicker';
 import { CalendarDays, Mail, Linkedin } from 'lucide-react';
 import { experiences } from '@/lib/portfolio-data';
 import type { ReactNode } from 'react';
@@ -70,7 +69,6 @@ export function AboutSection({ beforeNotes }: { beforeNotes?: ReactNode } = {}) 
                   inventions and founding a nonprofit, I’ve always been driven to
                   build with purpose.
                 </p>
-                <StoryTicker />
                 <p>
                   Now, at USC’s Iovine and Young Academy, I’m expanding that
                   vision through human-centered design and interdisciplinary
