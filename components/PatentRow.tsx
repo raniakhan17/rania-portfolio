@@ -2,6 +2,7 @@
 
 import type { Project } from "@/lib/portfolio-data";
 import type { WorksWheelItem } from "@/components/ui/works-wheel";
+import { hoverLabel } from '@/lib/hover-labels';
 
 export default function PatentRow({
   items,
@@ -24,6 +25,7 @@ export default function PatentRow({
       {items.map((item, i) => (
         <div
           key={item.title}
+          data-hover-label={hoverLabel(item.title)}
           role="button"
           tabIndex={0}
           onClick={() => open(item.title)}
