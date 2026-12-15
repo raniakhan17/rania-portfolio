@@ -35,7 +35,6 @@ export default function SkillsSection() {
                 <span className="ssf-front" />
               </div>
               <h3 className="ssf-title">{group.title}</h3>
-              <p className="ssf-list">{group.skills.map((skill, i) => <span key={skill}><span className="ssf-item">{skill}{i < group.skills.length - 1 ? ' ·' : ''}</span>{i < group.skills.length - 1 ? ' ' : ''}</span>)}</p>
             </article>
           );
         })}
@@ -92,14 +91,6 @@ export default function SkillsSection() {
           transform: rotateX(-16deg) rotateZ(-1.2deg);
           background: linear-gradient(180deg, #aacfeb 0%, #9bc4e6 100%);
         }
-
-        .ssf-list .ssf-item { white-space: nowrap; }
-        .ssf-list {
-          margin: 6px 0 0; max-width: 250px; font-size: 13px; line-height: 1.55; color: var(--muted, #6b7280); text-align: center;
-          opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;
-        }
-        .ssf-card:hover .ssf-list, .ssf-card:focus-visible .ssf-list { opacity: 1; transform: none; }
-        @media (hover: none) { .ssf-list { opacity: 1; transform: none; } }
         .ssf-title { margin: 0; font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--primary, #111827); text-align: center; }
 
         @media (prefers-reduced-motion: reduce) {
