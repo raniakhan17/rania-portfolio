@@ -286,10 +286,15 @@ export function ProjectsSection() {
   const buildOrder = ['echo', 'aeris', 'promptly', 'wave', 'claude9', 'drone defense', 'xr fitness trainer', 'halo', 'restart', 'does scrolling tell the whole story?', '17 degrees', 'haptiq'];
   const allBuilds = [...visibleBuilds, GLAMOR, HAPTIQ];
   const key = (project: Project) => project.title.trim().toLowerCase();
+  const moreTitles = ['does scrolling tell the whole story?', '17 degrees', 'halo'];
   const orderedBuilds = [
     ...buildOrder.map((title) => allBuilds.find((project) => key(project) === title)).filter((project): project is Project => Boolean(project)),
     ...allBuilds.filter((project) => !buildOrder.includes(key(project))),
   ];
+  const mainBuilds = orderedBuilds.filter((project) => !moreTitles.includes(key(project)));
+  const moreBuilds = ['does scrolling tell the whole story?', 'halo', '17 degrees']
+    .map((title) => orderedBuilds.find((project) => key(project) === title))
+    .filter((project): project is Project => Boolean(project));
 
   return (
     <section className="panel active" id="projects">
@@ -337,7 +342,7 @@ export function ProjectsSection() {
 
         <Reveal>
           <div className="grid portfolio-builds-grid">
-            {orderedBuilds.map((project) => (
+            {mainBuilds.map((project) => (
               <ProjectCard
                 key={project.title}
                 project={project}
@@ -346,9 +351,34 @@ export function ProjectsSection() {
             ))}
           </div>
         </Reveal>
+
+        {moreBuilds.length ? (
+          <Reveal>
+            <div className="more-builds">
+              <p className="more-builds-label">More work</p>
+              <div className="grid portfolio-builds-grid more-builds-grid">
+                {moreBuilds.map((project) => (
+                  <ProjectCard
+                    key={project.title}
+                    project={project}
+                    onClick={setActiveProject}
+                    size="compact"
+                  />
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        ) : null}
       </section>
 
       <style jsx global>{`
+        #projects .more-builds { margin-top: 64px; }
+        #projects .more-builds-label { margin: 0 0 18px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+        #projects .more-builds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 20px !important; max-width: 880px !important; }
+        #projects .more-builds-grid .pill em { display: none; }
+        #projects .more-builds-grid .pill b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; display: inline-block; vertical-align: bottom; }
+        #projects .more-builds-grid .caption { font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        @media (max-width: 900px) { #projects .more-builds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         #projects .portfolio-builds-grid .build-xr img { transform: scale(1.45); transform-origin: center; }
         #projects .portfolio-builds-grid .build-haptiq img { transform: scale(1.06); transform-origin: center; }
         #projects .consulting-roll-heading { line-height: 1.2; }
