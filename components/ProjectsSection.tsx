@@ -10,6 +10,7 @@ import PatentRow from '@/components/PatentRow';
 import ConsultingPanels from '@/components/ConsultingPanels';
 import Reveal from '@/components/Reveal';
 import { CaseGlance } from '@/components/CaseGlance';
+import { AerisEmbed } from '@/components/AerisEmbed';
 import type { WorksWheelItem } from '@/components/ui/works-wheel';
 
 const GLAMOR: Project = {
@@ -114,6 +115,7 @@ export function AimsCaseStudy({ project, onClose }: { project: Project; onClose:
           {isEcho && <p>A wearable EMG-based sign language recognition system translating muscle signals into real-time speech, expanding communication access for the Deaf and hard-of-hearing communities. Received funding from LvlUp Ventures and a grant from the USC Marshall Artificial Intelligence Association.</p>}
           <CaseGlance problem={CASE_PROBLEMS[project.title]} outcomes={CASE_OUTCOMES[project.title]} />
         </header>
+        {isAeris && <AerisEmbed />}
         {!isShip && !isEcho && !isAeris && !isScrolling && project.image && <img className="aims-cover" src={project.image} alt={`${project.title} project overview`} />}
         {isScrolling ? <>
           <a className="scrolling-live-btn" href="/projects/scrolling-dashboard.html" target="_blank" rel="noopener noreferrer">Explore the live dashboard ↗</a>
