@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CaseGlance } from '@/components/CaseGlance';
+import { SiteEmbed } from '@/components/SiteEmbed';
 import type { Project } from '@/lib/portfolio-data';
 
 const claudeFigures = [{"src": "/images/embedded/project-modal-1.jpg", "alt": "Claude9 market intelligence: customer targeting, go-to-market strategy, engagement insights, and competitor gaps"}, {"src": "/images/embedded/project-modal-2.jpg", "alt": "Claude9 deployment concept using AWS, Docker, and Kubernetes"}, {"src": "/images/embedded/project-modal-3.jpg", "alt": "Claude9 optimization concept: data-driven revisions, measurement, and iteration"}, {"src": "/images/embedded/project-modal-4.jpg", "alt": "Future hardware workflow: describe, review, build"}, {"src": "/images/embedded/project-modal-5.jpg", "alt": "Claude9 five-year product roadmap"}];
@@ -102,6 +103,8 @@ export function ProjectModal({ project: sourceProject, onClose }: ProjectModalPr
           {project.title.trim().toLowerCase() !== 'halo' && <p className="modal-description">{project.title.toLowerCase() === 'promptly'
             ? 'A sustainability-focused browser extension that helps people write clearer, more efficient AI prompts through real-time feedback and instant revisions.'
             : project.description}</p>}
+
+          {project.title.trim().toLowerCase() === 'drone defense' && <SiteEmbed src="/dronedefense-site/index.html" expandHref="/dronedefense" title="Drone Defense website" />}
 
           <CaseGlance problem={project.problem} outcomes={project.outcomes} />
 

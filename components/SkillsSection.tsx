@@ -28,9 +28,7 @@ export default function SkillsSection() {
                 </svg>
                 <span className="ssf-sheet ssf-sheet-back" />
                 <span className="ssf-paper">
-                  {group.skills.slice(0, 3).map((skill) => (
-                    <span className="ssf-paper-text" key={skill}>{skill}</span>
-                  ))}
+                  <span className="ssf-paper-text">{group.skills.map((skill, i) => <span className="ssf-paper-item" key={skill}>{skill}{i < group.skills.length - 1 ? ' ·' : ''}</span>)}</span>
                 </span>
                 <span className="ssf-front" />
               </div>
@@ -52,7 +50,7 @@ export default function SkillsSection() {
 
         .ssf-card {
           display: flex; flex-direction: column; align-items: center; min-width: 0;
-          padding: 40px 14px 20px; border-radius: 26px; background: transparent; outline: none;
+          padding: 68px 14px 20px; border-radius: 26px; background: transparent; outline: none;
           transition: background .3s ease;
         }
         .ssf-card:hover, .ssf-card:focus-visible { background: rgba(17, 24, 39, .045); }
@@ -67,16 +65,19 @@ export default function SkillsSection() {
           background: #f4f6f8; border-radius: 3px;
         }
         .ssf-paper {
-          position: absolute; left: 10%; right: 10%; top: 11%; height: 62%; z-index: 1;
-          display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
-          background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
-          border-radius: 3px; box-shadow: 0 -1px 0 rgba(0, 0, 0, .04);
-          transform: translateY(0); opacity: 1;
+          position: absolute; left: 6%; right: 6%; top: 11%; min-height: 40%; z-index: 1;
+          display: flex; align-items: flex-start; padding: 9px 10px 10px;
+          background: linear-gradient(180deg, #ffffff 0%, #eeeeee 100%);
+          border-radius: 3px; box-shadow: 0 -1px 0 rgba(0, 0, 0, .04), 0 2px 8px rgba(0, 0, 0, .06);
           transition: transform .5s cubic-bezier(.34, 1.3, .64, 1);
         }
-        .ssf-paper-count { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6aa6d8; opacity: 0; transition: opacity .3s ease .1s; }
-        .ssf-paper-text { font-size: 9.5px; line-height: 1.25; font-weight: 600; color: #4b5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .3s ease .1s; }
-        .ssf-card:hover .ssf-paper, .ssf-card:focus-visible .ssf-paper { transform: translateY(-42%); }
+        .ssf-paper-text {
+          display: flex; flex-wrap: wrap; justify-content: center; column-gap: 4px; row-gap: 1px; width: 100%;
+          font-size: 9.5px; line-height: 1.35; font-weight: 600; color: #4b5563; text-align: center;
+          opacity: 0; transition: opacity .3s ease .1s;
+        }
+        .ssf-paper-item { white-space: nowrap; }
+        .ssf-card:hover .ssf-paper, .ssf-card:focus-visible .ssf-paper { transform: translateY(calc(-100% + 12px)); }
         .ssf-card:hover .ssf-paper > span, .ssf-card:focus-visible .ssf-paper > span { opacity: 1; }
 
         .ssf-front {

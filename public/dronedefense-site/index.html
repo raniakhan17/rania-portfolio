@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Defense · Autonomous public-safety drones</title>
+<meta name="description" content="Drone Defense is a patent-published drone security system for schools and public spaces: AI firearm detection, instant alerts and non-lethal response.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#fff;--ink:#0b0f12;--mute:#5a666d;--sand:#f2f6f8;--sand2:#e3ebf0;--line:#e4ebee;
+--or:#2f6690;--sky1:#173a5a;--sky2:#2f6690;--sky3:#6fa3c6;--sky4:#cfe2ee;--alert:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .45em;font-weight:600;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+svg{max-width:100%}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+section{padding-block:clamp(56px,8vw,112px)}
+.head{text-align:center;margin:0 auto clamp(28px,4vw,48px);max-width:760px}
+.head p{margin-inline:auto}
+.kick{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font:600 17px "Instrument Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.acc{font-style:normal;color:#9fd3ef}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);transition:background .35s,padding .35s}
+header.nav>.bar{transition:max-width .45s cubic-bezier(.2,.7,.2,1),border-radius .45s,box-shadow .45s,background .45s,min-height .45s,padding .45s}
+header.nav.sc{background:transparent;backdrop-filter:none;padding-top:10px}
+header.nav.sc>.bar{max-width:1040px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(6,24,40,.12),0 0 0 1px rgba(6,24,40,.06);min-height:58px;padding:0 10px 0 22px;width:calc(100% - 20px)}
+.bar{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:flex;align-items:center;gap:9px;font:700 23px "Instrument Sans",sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:24px;font-weight:500;font-size:16px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.act{margin-left:auto}
+.act .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media (max-width:980px){.links{display:none}}
+
+/* hero */
+.hx{padding:clamp(8px,1vw,14px) max(1.2vw,10px) 0}
+.hxf{position:relative;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;min-height:min(88vh,820px);display:flex;align-items:flex-start;
+ background:radial-gradient(55% 60% at 78% 30%,rgba(111,163,198,.45),transparent 70%),linear-gradient(165deg,#0d2238 0%,var(--sky1) 45%,var(--sky2) 100%)}
+.hxf::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/36px 36px;mask:linear-gradient(180deg,#000 0%,transparent 85%)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hxc{position:relative;z-index:1;padding:clamp(28px,6vw,96px) clamp(20px,5vw,80px);max-width:820px;display:flex;flex-direction:column;gap:22px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#9fd3ef}
+.hxc h1{font-size:clamp(52px,8vw,112px);letter-spacing:-.055em;line-height:.92;margin:0;color:#fff;text-wrap:balance}
+.hxc .lead{color:rgba(255,255,255,.88);max-width:34ch;margin:0}
+.hact{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.hxc .btn{background:#fff;color:var(--ink)}
+.hxc .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.hpop{position:absolute;z-index:2;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:18px;padding:11px 15px;font-size:14px;box-shadow:0 14px 34px rgba(0,10,25,.3);animation:drop .6s both}
+.hpop b{display:flex;align-items:center;gap:8px}
+.hpop span{color:rgba(255,255,255,.75);font-size:13px}
+.hpop .dot{width:9px;height:9px;border-radius:50%;background:var(--alert);box-shadow:0 0 0 4px rgba(255,107,94,.25);animation:blink 1.4s infinite}
+.hpop.p1{right:5%;bottom:30%;animation-delay:.6s}
+.hpop.p2{right:4%;bottom:12%;animation-delay:1.1s}
+.hpop.p2 .dot{background:#7be0b0;box-shadow:0 0 0 4px rgba(123,224,176,.25)}
+@media (max-width:760px){.hpop{display:none}}
+.dr-float{animation:float 5s ease-in-out infinite}
+.rotor{transform-box:fill-box;transform-origin:center;animation:spin .35s linear infinite}
+.cone{transform-box:view-box;transform-origin:1020px 280px;animation:sweep 6s ease-in-out infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+
+/* trust */
+.trust{padding-block:28px;border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;color:var(--mute);font-weight:600;font-size:16px}
+.trust span{display:inline-flex;align-items:center;gap:10px}
+.trust i{width:10px;height:10px;border-radius:50%;background:var(--or)}
+
+/* problem */
+.big{background:radial-gradient(50% 70% at 85% 30%,#dceaf3 0%,rgba(220,234,243,0) 70%),#fff}
+.b7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.n{font-size:clamp(96px,13vw,180px);font-weight:700;line-height:.85;letter-spacing:-.065em;background:linear-gradient(135deg,var(--sky1),var(--sky2) 45%,#5fa7c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st{font-size:clamp(20px,1.8vw,24px);line-height:1.3;margin:18px 0 10px;max-width:24ch}
+.st b{color:var(--or)}
+.src{font-size:14px;color:var(--mute)}
+.issues{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.issues li{background:var(--sand);border-radius:24px;padding:20px 22px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.issues .ic{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--or)}
+.issues strong{display:block;font-size:18px}
+.issues span{color:var(--mute);font-size:15.5px}
+@media (max-width:860px){.b7{grid-template-columns:minmax(0,1fr)}}
+
+/* how */
+.how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.media{position:relative;aspect-ratio:4/5;border-radius:28px;background:var(--sand);overflow:hidden;margin-bottom:18px;display:grid;place-items:center}
+.media svg{width:80%;height:auto}
+.num{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700}
+.glass{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;margin:0;font-size:15px;max-width:none;font-weight:600}
+.glass small{display:block;color:var(--mute);font-size:13.5px;font-weight:400}
+.how li>p{color:var(--mute);margin:0}
+@media (max-width:900px){.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.how ol{grid-template-columns:minmax(0,1fr)}.media{aspect-ratio:4/3}}
+
+/* blueprint */
+.bp{background:radial-gradient(60% 50% at 15% 0%,rgba(111,163,198,.5),transparent 70%),linear-gradient(160deg,var(--sky1),var(--sky2) 70%,#4e86b0);color:#fff;border-radius:clamp(20px,2.4vw,32px);margin:clamp(20px,3vw,40px) max(1.2vw,10px)}
+.bp h2{color:#fff}.bp .lead{color:rgba(255,255,255,.82)}.bp .kick{color:#bfe0f2}
+.bpf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);align-items:center}
+.bpd{border:1px solid rgba(255,255,255,.18);border-radius:32px;padding:clamp(16px,3vw,36px);background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,#12314d,#1d4a72);box-shadow:0 30px 70px rgba(5,20,35,.35)}
+.bpd svg{display:block;width:100%;height:auto;overflow:visible}
+.bpd .ln{fill:none;stroke:#e8f3fa;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.bpd .hl{fill:none;stroke:#9fd3ef;stroke-width:1.8}
+.bpd .ld{stroke:rgba(255,255,255,.5);stroke-width:1;fill:none}
+.bpd .lt{fill:#fff;font:600 15px "Instrument Sans",sans-serif}
+.bpd .ln2{fill:#9fd3ef;font:600 12px "Instrument Sans",sans-serif;letter-spacing:.06em}
+.bpd .cap{fill:rgba(255,255,255,.45);font:500 11px "Instrument Sans",sans-serif;letter-spacing:.12em}
+.bpl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:6px}
+.bpl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-radius:16px;padding:10px 12px;margin:0 -12px;transition:background .25s}
+.bpl li:hover{background:rgba(255,255,255,.1)}
+.bpl b{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:12px}
+.bpl strong{display:block;font-size:17px;margin-bottom:2px}
+.bpl span{color:rgba(255,255,255,.75);font-size:15.5px}
+@media (max-width:900px){.bpf{grid-template-columns:minmax(0,1fr)}}
+
+/* features */
+.fg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fg li{background:var(--sand);border-radius:28px;padding:26px 24px}
+.fg li:first-child{grid-column:span 2;background:linear-gradient(160deg,var(--sky1),var(--sky2));color:#fff}
+.fg li:first-child p{color:rgba(255,255,255,.8)}
+.fg li:first-child .ic{background:rgba(255,255,255,.16);color:#fff}
+.fg .ic{width:48px;height:48px;border-radius:16px;background:#fff;color:var(--or);display:grid;place-items:center;margin-bottom:18px}
+.fg p{color:var(--mute);margin:0}
+@media (max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}.fg li:first-child{grid-column:auto}}
+
+/* compare */
+.cmp{max-width:980px;margin:0 auto;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.cmp table{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{padding:18px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{font-weight:600;background:var(--sand);font-size:15px}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp .us{background:#eaf3fa;font-weight:600;color:var(--sky1)}
+.cmp th.us{background:var(--sky2);color:#fff}
+.y{color:var(--or);font-weight:700}.x{color:#a9b4b9}
+@media (max-width:640px){.cmp th,.cmp td{padding:12px 8px;font-size:14px}}
+
+/* market */
+.mk{background:var(--sand);border-radius:clamp(20px,2.4vw,32px);margin:0 max(1.2vw,10px)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px}
+.nums div{background:#fff;border-radius:28px;padding:28px 24px}
+.nums b{display:block;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.04em;color:var(--sky1);margin-bottom:10px}
+.nums span{color:var(--mute)}
+.segs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.segs div{background:#fff;border-radius:28px;padding:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{background:var(--sand);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500}
+.segs div:first-child .chips span{background:#dbeaf5;color:var(--sky1)}
+@media (max-width:760px){.nums,.segs{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pr div{border:1px solid var(--line);border-radius:28px;padding:26px 22px;display:flex;flex-direction:column}
+.pr div.main{background:linear-gradient(160deg,var(--sky1),var(--sky2));color:#fff;border-color:transparent}
+.pr small{font-weight:600;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.pr .main small,.pr .main p{color:rgba(255,255,255,.8)}
+.pr b{display:block;font-size:clamp(34px,3.4vw,44px);letter-spacing:-.04em;line-height:1.05;margin:12px 0 4px}
+.pr b em{font-style:normal;font-size:17px;font-weight:500;letter-spacing:0;opacity:.75}
+.pr p{color:var(--mute);margin:8px 0 0;font-size:15.5px}
+.streams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.streams div{background:var(--sand);border-radius:24px;padding:20px 22px}
+.streams strong{display:block;margin-bottom:4px}
+.streams span{color:var(--mute);font-size:15.5px}
+@media (max-width:900px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}.streams{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.pr{grid-template-columns:minmax(0,1fr)}}
+
+/* financials */
+.fin{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.seed{background:linear-gradient(160deg,var(--sky1),var(--sky2));color:#fff;border-radius:28px;padding:28px;margin-top:20px}
+.seed b{display:block;font-size:clamp(48px,5vw,68px);letter-spacing:-.045em;line-height:1}
+.seed p{color:rgba(255,255,255,.8);margin:10px 0 0}
+.chart{background:var(--sand);border-radius:32px;padding:clamp(22px,3vw,36px)}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px);align-items:end;height:300px;border-bottom:1.5px solid #c9d6dd;padding:0 6px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:10px}
+.bars i{display:block;width:100%;max-width:110px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,var(--sky3),var(--sky2));height:var(--h);transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.chart.on .bars i{transform:none}
+.bars div:nth-child(2) i{transition-delay:.12s}.bars div:nth-child(3) i{transition-delay:.24s;background:linear-gradient(180deg,#5fa7c9,var(--sky1))}
+.bars b{font-size:clamp(20px,2.2vw,28px);letter-spacing:-.03em}
+.yrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px);padding:12px 6px 0;text-align:center;color:var(--mute);font-weight:600;font-size:15px}
+.be{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:600}
+.be i{width:10px;height:10px;border-radius:50%;background:#2fb57a}
+@media (max-width:860px){.fin{grid-template-columns:minmax(0,1fr)}}
+
+/* gtm */
+.gtm{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:g}
+.gtm li{border-top:2px solid var(--ink);padding-top:18px;counter-increment:g}
+.gtm li::before{content:"0" counter(g);display:block;font-weight:700;color:var(--or);font-size:14px;margin-bottom:10px;letter-spacing:.06em}
+.gtm p{color:var(--mute);margin:0}
+@media (max-width:900px){.gtm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gtm{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq .wrap{max-width:880px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:20px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:28px;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute)}
+
+/* close */
+.close{padding-inline:max(1.2vw,10px)}
+.cbox{background:radial-gradient(50% 60% at 85% 10%,rgba(255,255,255,.25),transparent 70%),linear-gradient(160deg,var(--sky1),var(--sky2) 60%,var(--sky3));color:#fff;border-radius:clamp(20px,2.4vw,32px);padding:clamp(40px,7vw,104px) max(4vw,16px);max-width:1400px;margin:0 auto;text-align:center}
+.cbox h2{font-size:clamp(40px,6vw,76px);letter-spacing:-.04em}
+.cbox .lead{color:rgba(255,255,255,.85);margin:0 auto 28px}
+.cbox .btn{background:#fff;color:var(--ink)}
+.cbox .hact{justify-content:center}
+.cbox .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+
+footer{padding-block:clamp(48px,6vw,80px) 32px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{font-size:15px;margin:0 0 12px;font-weight:600}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;color:var(--mute)}
+footer a{text-decoration:none}
+.note{font-size:15px;color:var(--mute)}
+.fine{border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font-size:13.5px;color:var(--mute)}
+.fine p{max-width:110ch}
+@media (max-width:760px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9l5 5M23 9l-5 5M9 23l5-5M23 23l-5-5"/><circle cx="7" cy="7" r="4"/><circle cx="25" cy="7" r="4"/><circle cx="7" cy="25" r="4"/><circle cx="25" cy="25" r="4"/></g><rect x="12" y="11.5" width="8" height="9" rx="2.5" fill="currentColor"/><circle cx="16" cy="18" r="1.6" fill="#6fa3c6"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Drone Defense home"><svg width="30" height="30" aria-hidden="true"><use href="#logo"/></svg>Drone Defense</a>
+    <nav class="links" aria-label="Main"><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#inside">The drone</a><a href="#market">Market</a><a href="#model">Business model</a><a href="#faq">FAQ</a></nav>
+    <div class="act"><a class="btn" href="https://drive.google.com/file/d/1bP9gaoH_wK747qdn1ubVSKve--MGeazW/view?usp=sharing" target="_blank" rel="noopener">Watch the pitch</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hx" id="top" style="padding-bottom:0">
+  <div class="hxf">
+    <svg class="scene" viewBox="0 0 1400 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ef" stop-opacity=".45"/><stop offset="1" stop-color="#9fd3ef" stop-opacity="0"/></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#b9c9d4"/></linearGradient>
+      </defs>
+      <!-- campus skyline -->
+      <g fill="#0b1d30" opacity=".85">
+        <path d="M0 820V700h120v-40h80v40h60v-90h140v90h40V640l70-40 70 40v180z"/>
+        <path d="M600 820V690h90v-60h170v60h70v-110l90-50 90 50v240z"/>
+        <path d="M1110 820V680h110v-50h80v50h100v140z"/>
+      </g>
+      <g fill="#9fd3ef" opacity=".35"><rect x="290" y="640" width="14" height="18"/><rect x="320" y="640" width="14" height="18"/><rect x="350" y="640" width="14" height="18"/><rect x="720" y="660" width="14" height="18"/><rect x="750" y="660" width="14" height="18"/><rect x="780" y="660" width="14" height="18"/><rect x="810" y="660" width="14" height="18"/><rect x="1150" y="710" width="14" height="18"/><rect x="1180" y="710" width="14" height="18"/></g>
+      <!-- scan cone -->
+      <g class="cone"><path d="M1020 300 L880 690 L1160 690Z" fill="url(#cone)"/></g>
+      <!-- detection target -->
+      <g transform="translate(1018 640)">
+        <circle class="ping" r="22" fill="none" stroke="#ff6b5e" stroke-width="2"/>
+        <path d="M-30 -30h12M-30 -30v12M30 -30h-12M30 -30v12M-30 30h12M-30 30v-12M30 30h-12M30 30v-12" stroke="#ff6b5e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle r="4" fill="#ff6b5e"/>
+      </g>
+      <!-- drone -->
+      <g class="dr-float">
+        <g transform="translate(1020 250)">
+          <g stroke="#cfdbe3" stroke-width="9" stroke-linecap="round"><path d="M-40 -6 L-120 -28M40 -6 L120 -28"/></g>
+          <g stroke="#8fa3b0" stroke-width="9" stroke-linecap="round"><path d="M-36 8 L-104 26M36 8 L104 26"/></g>
+          <g fill="#dfe8ee"><rect x="-132" y="-42" width="24" height="14" rx="4"/><rect x="108" y="-42" width="24" height="14" rx="4"/><rect x="-116" y="16" width="24" height="14" rx="4"/><rect x="92" y="16" width="24" height="14" rx="4"/></g>
+          <g fill="#e8f3fa" opacity=".55"><ellipse class="rotor" cx="-120" cy="-46" rx="58" ry="7"/><ellipse class="rotor" cx="120" cy="-46" rx="58" ry="7"/><ellipse class="rotor" cx="-104" cy="12" rx="50" ry="6"/><ellipse class="rotor" cx="104" cy="12" rx="50" ry="6"/></g>
+          <path d="M-56 -14 C-56 -34 -36 -42 0 -42 C36 -42 56 -34 56 -14 L50 22 C46 34 30 40 0 40 C-30 40 -46 34 -50 22Z" fill="url(#body)"/>
+          <path d="M-40 -20 C-20 -32 20 -32 40 -20" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+          <rect x="-16" y="36" width="32" height="18" rx="5" fill="#33495a"/>
+          <circle cx="0" cy="60" r="15" fill="#1b2a36"/><circle cx="0" cy="60" r="8" fill="#2f6690"/><circle cx="3" cy="57" r="3" fill="#cfe2ee"/>
+          <circle cx="38" cy="-4" r="4" fill="#ff6b5e"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+        </g>
+      </g>
+    </svg>
+    <div class="hxc">
+      <span class="pill"><i></i>Patent published</span>
+      <h1>Faster than <em class="acc">the threat.</em></h1>
+      <p class="lead">Drone Defense is an autonomous drone security system for schools and public spaces. It spots a firearm, alerts responders and helps stop the threat, in seconds.</p>
+      <div class="hact"><a class="btn" href="https://drive.google.com/file/d/1bP9gaoH_wK747qdn1ubVSKve--MGeazW/view?usp=sharing" target="_blank" rel="noopener">Watch the pitch</a><a class="btn line" href="#how">See how it works</a></div>
+    </div>
+    <div class="hpop p1"><b><i class="dot"></i>Firearm detected</b><span>North entrance · camera 2</span></div>
+    <div class="hpop p2"><b><i class="dot"></i>Responders alerted</b><span>Police and staff notified</span></div>
+  </div>
+</section>
+
+<div class="trust"><div class="wrap"><span><i></i>Schools</span><span><i></i>Houses of worship</span><span><i></i>Shopping centers</span><span><i></i>Airports</span><span><i></i>Hospitals</span><span><i></i>Government buildings</span></div></div>
+
+<section class="big" id="problem">
+  <div class="wrap b7">
+    <div class="rv">
+      <span class="kick">The problem</span>
+      <div class="n" data-to="13">13</div>
+      <p class="st">mass shootings happen <b>every week</b> in the United States, on average.</p>
+      <p class="src">Figure cited in the Drone Defense business plan.</p>
+    </div>
+    <ul class="issues rv">
+      <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><strong>Attacks keep rising</strong><span>Schools, malls and places of worship are common targets.</span></div></li>
+      <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 12h8"/></svg></span><div><strong>Security is reactive</strong><span>Gunshot sensors, metal detectors and cameras record an attack. They don't stop one.</span></div></li>
+      <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><strong>Help arrives too late</strong><span>Even fast law-enforcement response leaves minutes when lives are lost.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">How it works</span><h2>Four steps, in seconds</h2><p class="lead">AI watches the space, people stay in control, and responders get the full picture before they arrive.</p></div>
+    <ol>
+      <li class="rv"><div class="media"><span class="num">1</span>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="30" y="40" width="140" height="120" rx="14" fill="#fff"/><g fill="#cfe2ee"><rect x="44" y="120" width="22" height="40"/><rect x="76" y="100" width="48" height="60"/><rect x="134" y="120" width="22" height="40"/></g><path d="M100 30 L60 150 L140 150Z" fill="#6fa3c6" opacity=".25"/><rect x="86" y="18" width="28" height="18" rx="6" fill="#173a5a"/><circle cx="100" cy="40" r="6" fill="#2f6690"/></svg>
+        <p class="glass">Watch<small>Drones and cameras cover the site</small></p></div>
+        <p>HD cameras and sensors keep watch over entrances, halls and open areas, around the clock.</p></li>
+      <li class="rv"><div class="media"><span class="num">2</span>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="30" y="40" width="140" height="120" rx="14" fill="#fff"/><circle cx="100" cy="92" r="16" fill="#cfe2ee"/><path d="M76 150c0-18 10-30 24-30s24 12 24 30" fill="#cfe2ee"/><path d="M62 62h14M62 62v14M138 62h-14M138 62v14M62 158h14M62 158v-14M138 158h-14M138 158v-14" stroke="#ff6b5e" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="58" y="28" width="84" height="22" rx="11" fill="#ff6b5e"/><text x="100" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Instrument Sans,sans-serif">THREAT</text></svg>
+        <p class="glass">Detect<small>AI flags a visible firearm</small></p></div>
+        <p>Threat-detection software identifies an armed person in real time and pinpoints where they are.</p></li>
+      <li class="rv"><div class="media"><span class="num">3</span>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="58" y="24" width="84" height="152" rx="18" fill="#173a5a"/><rect x="65" y="34" width="70" height="132" rx="12" fill="#fff"/><rect x="72" y="46" width="56" height="34" rx="8" fill="#ffe3e0"/><circle cx="84" cy="63" r="5" fill="#ff6b5e"/><rect x="94" y="56" width="28" height="5" rx="2.5" fill="#ff6b5e"/><rect x="94" y="66" width="20" height="4" rx="2" fill="#f3a39b"/><rect x="72" y="88" width="56" height="22" rx="8" fill="#f2f6f8"/><rect x="72" y="116" width="56" height="22" rx="8" fill="#f2f6f8"/><rect x="72" y="144" width="56" height="14" rx="7" fill="#2f6690"/></svg>
+        <p class="glass">Alert<small>Police and staff notified at once</small></p></div>
+        <p>Law enforcement and on-site staff get an instant alert with location and live video for a faster response.</p></li>
+      <li class="rv"><div class="media"><span class="num">4</span>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="#fff"/><circle cx="100" cy="100" r="62" fill="none" stroke="#6fa3c6" stroke-width="3" stroke-dasharray="6 8"/><path d="M100 64l28 12v22c0 20-12 34-28 40-16-6-28-20-28-40V76z" fill="#2f6690"/><path d="M88 100l9 9 16-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="glass">Respond<small>A person confirms, the drone acts</small></p></div>
+        <p>Authorized personnel confirm the threat and can direct a non-lethal response until officers arrive.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bp" id="inside">
+  <div class="wrap bpf">
+    <div class="bpd rv">
+      <svg viewBox="0 0 640 420" role="img" aria-label="Line drawing of the Drone Defense drone with its main parts labeled">
+        <text class="cap" x="0" y="14">FIG. 1 · DRONE DEFENSE UNIT</text>
+        <!-- arms + rotors -->
+        <g class="ln"><path d="M270 190 L150 140M370 190 L490 140M270 230 L170 290M370 230 L470 290"/>
+          <ellipse cx="140" cy="132" rx="70" ry="10"/><ellipse cx="500" cy="132" rx="70" ry="10"/><ellipse cx="160" cy="298" rx="62" ry="9"/><ellipse cx="480" cy="298" rx="62" ry="9"/>
+          <rect x="128" y="126" width="24" height="18" rx="4"/><rect x="488" y="126" width="24" height="18" rx="4"/><rect x="148" y="290" width="24" height="18" rx="4"/><rect x="468" y="290" width="24" height="18" rx="4"/>
+          <path d="M250 196 C250 166 280 154 320 154 C360 154 390 166 390 196 L382 240 C378 256 356 264 320 264 C284 264 262 256 258 240Z"/>
+          <path d="M268 188 C290 174 350 174 372 188"/>
+          <rect x="298" y="262" width="44" height="22" rx="6"/></g>
+        <g class="hl"><circle cx="320" cy="304" r="20"/><circle cx="320" cy="304" r="9"/><rect x="396" y="214" width="34" height="20" rx="5"/><path d="M430 224h18"/><path d="M320 154 v-26"/><circle cx="320" cy="122" r="6"/><circle cx="276" cy="216" r="5"/><circle cx="364" cy="216" r="5"/></g>
+        <!-- leaders -->
+        <g class="ld"><path d="M320 116 V60 H380"/><path d="M340 304 H430 V350 H470"/><path d="M448 224 H520 V200 H540"/><path d="M276 216 H200 V240 H70"/></g>
+        <g><circle cx="320" cy="116" r="3" fill="#fff"/><circle cx="340" cy="304" r="3" fill="#fff"/><circle cx="448" cy="224" r="3" fill="#fff"/><circle cx="276" cy="216" r="3" fill="#fff"/></g>
+        <text class="ln2" x="386" y="56">01</text><text class="lt" x="386" y="74">Alert &amp; comms link</text>
+        <text class="ln2" x="476" y="346">02</text><text class="lt" x="476" y="364">HD camera</text>
+        <text class="ln2" x="546" y="196">03</text><text class="lt" x="546" y="214">Non-lethal</text><text class="lt" x="546" y="232">module</text>
+        <text class="ln2" x="70" y="236">04</text><text class="lt" x="70" y="254">Threat sensors</text>
+      </svg>
+    </div>
+    <div class="rv">
+      <span class="kick">Inside the system</span>
+      <h2>One drone. <span class="acc">Every second counts.</span></h2>
+      <p class="lead">An autonomous drone built for indoor and outdoor public spaces, covered by a published patent for automated drone-based threat detection and response.</p>
+      <ul class="bpl">
+        <li><b>01</b><div><strong>Alert &amp; comms link</strong><span>Streams live video and sends alerts to police and staff.</span></div></li>
+        <li><b>02</b><div><strong>HD camera</strong><span>High-definition view of the scene for AI and for people.</span></div></li>
+        <li><b>03</b><div><strong>Non-lethal module</strong><span>Options like a taser or tranquilizer, used only after a person confirms.</span></div></li>
+        <li><b>04</b><div><strong>Threat sensors</strong><span>Feed the AI that identifies armed threats in real time.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">Key features</span><h2>Built to act, not just record</h2></div>
+    <ul class="fg">
+      <li class="rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/></svg></span><h3>Automated threat detection</h3><p>AI-powered drones with HD cameras and sensors identify armed threats in real time, with no one needing to be watching a screen.</p></li>
+      <li class="rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><h3>Immediate alerts</h3><p>Real-time alerts reach local law enforcement and public-safety staff with what they need to respond.</p></li>
+      <li class="rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg></span><h3>Remote engagement</h3><p>Authorized personnel control the drone or confirm alerts from anywhere, without being on site.</p></li>
+      <li class="rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span><h3>Non-lethal response</h3><p>Built to stop a shooter without causing fatalities.</p></li>
+      <li class="rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Scalable</h3><p>Customized for a single school or a full mall or airport, with more drones as needed.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">Competitive landscape</span><h2>Today's tools react. <br>Drone Defense responds.</h2></div>
+    <div class="cmp rv">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Gunshot detection</th><th scope="col">Cameras, detectors &amp; guards</th><th scope="col" class="us">Drone Defense</th></tr></thead>
+        <tbody>
+          <tr><td>Spots a threat in real time</td><td><span class="y">✓</span> after shots</td><td>Partly</td><td class="us"><span class="y">✓</span> before shots</td></tr>
+          <tr><td>Actively engages the threat</td><td class="x">—</td><td>Guards only</td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td>Non-lethal by design</td><td class="x">—</td><td class="x">—</td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td>Operated remotely</td><td class="x">—</td><td>Cameras only</td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td>Cost to staff</td><td>Low</td><td>High</td><td class="us">Low</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="mk" id="market">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">Market opportunity</span><h2>A growing need for safer spaces</h2><p class="lead">We start with U.S. schools, then expand to more venues and to countries facing rising gun violence.</p></div>
+    <div class="nums">
+      <div class="rv"><b>130K</b><span>K–12 schools in the U.S.</span></div>
+      <div class="rv"><b>13K</b><span>potential customers if just 10% of schools adopt</span></div>
+      <div class="rv"><b>~$50B</b><span>global security technology market, growing every year</span></div>
+    </div>
+    <div class="segs">
+      <div class="rv"><h3>Primary</h3><p class="note" style="margin:0">The highest-risk settings</p><div class="chips"><span>K–12 schools</span><span>Universities</span></div></div>
+      <div class="rv"><h3>Secondary</h3><p class="note" style="margin:0">Other public spaces</p><div class="chips"><span>Houses of worship</span><span>Shopping malls</span><span>Airports</span><span>Hospitals</span><span>Government buildings</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">Business model</span><h2>Hardware plus a subscription</h2><p class="lead">Customers buy the system once, then subscribe for monitoring, updates and maintenance.</p></div>
+    <div class="pr">
+      <div class="main rv"><small>Base system</small><b>$15,000</b><p>Security system, main drone and installation.</p></div>
+      <div class="rv"><small>Extra drones</small><b>$2,000<em> / drone</em></b><p>Add coverage for larger campuses and venues.</p></div>
+      <div class="rv"><small>Subscription</small><b>$1,500<em> / mo</em></b><p>24/7 monitoring and system maintenance.</p></div>
+      <div class="rv"><small>Insurance</small><b>$250<em> / mo</em></b><p>Optional coverage for the drone system.</p></div>
+    </div>
+    <div class="streams">
+      <div class="rv"><strong>24/7 monitoring</strong><span>Round-the-clock monitoring and response capability.</span></div>
+      <div class="rv"><strong>Software updates</strong><span>Regular improvements to detection and the system.</span></div>
+      <div class="rv"><strong>Maintenance &amp; support</strong><span>Ongoing care for drones and cameras, plus staff training.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="financials" style="padding-top:0">
+  <div class="wrap fin">
+    <div class="rv">
+      <span class="kick">Financial plan</span>
+      <h2>Raising a $3M seed round</h2>
+      <p class="lead">To fund product development, patent filings, initial marketing and pilot programs, through venture capital and public-safety grants.</p>
+      <div class="seed"><b>$3M</b><p>Seed funding goal</p></div>
+    </div>
+    <div class="chart rv" id="chart">
+      <div class="bars">
+        <div><b>$2.5M</b><i style="--h:10%"></i></div>
+        <div><b>$10M</b><i style="--h:40%"></i></div>
+        <div><b>$25M</b><i style="--h:100%"></i></div>
+      </div>
+      <div class="yrs"><span>Year 1</span><span>Year 2</span><span>Year 3</span></div>
+      <p class="be"><i></i>Break-even expected within 18 months of first sales</p>
+      <p class="note" style="margin:0">Projected revenue: pilots and early customers, then more schools and venues, then global expansion.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gtm" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">Go to market</span><h2>Schools first</h2></div>
+    <ol class="gtm">
+      <li class="rv"><h3>Pilot programs</h3><p>Discounted or free pilots with schools and public institutions, in exchange for data and testimonials.</p></li>
+      <li class="rv"><h3>Direct sales</h3><p>A sales team that works directly with schools, government buildings and large venues.</p></li>
+      <li class="rv"><h3>Partnerships</h3><p>Education organizations, security firms and local government agencies.</p></li>
+      <li class="rv"><h3>Crowdfunding &amp; PR</h3><p>Kickstarter to gauge interest, plus media, conferences and success stories.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><h2>Frequently asked questions</h2></div>
+    <details><summary>Is the response lethal?</summary><p>No. Drone Defense is designed around non-lethal options, like a taser or tranquilizer, to stop a shooter without causing fatalities.</p></details>
+    <details><summary>Who decides when the drone acts?</summary><p>A person does. The AI detects and alerts, and authorized personnel confirm the threat and control the response remotely.</p></details>
+    <details><summary>Where can it be used?</summary><p>Schools first, then houses of worship, shopping centers, airports, hospitals and government buildings. Each system is customized to the space.</p></details>
+    <details><summary>How is it priced?</summary><p>A $15,000 base system that includes the main drone and installation, $2,000 per extra drone, and a $1,500 monthly subscription for monitoring and maintenance. Insurance is optional at $250 a month.</p></details>
+    <details><summary>Is the technology protected?</summary><p>Yes. The automated drone-based threat detection and response system is covered by a filed and published patent.</p></details>
+    <details><summary>Can I buy it today?</summary><p>Not yet. Drone Defense is in development, with pilot programs planned for schools first.</p></details>
+  </div>
+</section>
+
+<section class="close" id="pitch" style="padding-top:0">
+  <div class="cbox">
+    <h2>Protect the people inside</h2>
+    <p class="lead">See the full story of Drone Defense in the pitch video.</p>
+    <div class="hact"><a class="btn" href="https://drive.google.com/file/d/1bP9gaoH_wK747qdn1ubVSKve--MGeazW/view?usp=sharing" target="_blank" rel="noopener">Watch the pitch</a><a class="btn line" href="https://www.rania-khan.com" target="_top">More from Rania Khan</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#top"><svg width="28" height="28" aria-hidden="true"><use href="#logo"/></svg>Drone Defense</a><p class="note" style="margin-top:10px">Safer public spaces, faster than the threat.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#how">How it works</a></li><li><a href="#inside">The drone</a></li><li><a href="#features">Features</a></li></ul></div>
+      <div><h4>Business</h4><ul><li><a href="#market">Market</a></li><li><a href="#model">Business model</a></li><li><a href="#financials">Financials</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="https://www.rania-khan.com" target="_top">rania-khan.com</a></li></ul></div>
+    </div>
+    <div class="fine">
+      <p>Drone Defense is in development and not yet available for sale. Revenue figures are projections, not results. Any deployment would follow applicable laws and local regulations. In an emergency, call 911.</p>
+      <p style="margin:0">© 2026 Drone Defense. Patent published.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const hd=document.querySelector('header.nav');const f=()=>hd.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f();
+const ch=document.getElementById('chart');
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){ch.classList.add('on');o.disconnect()}},{threshold:.35});o.observe(ch)}else ch.classList.add('on');
+const n=document.querySelector('.n');
+if(n&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1200);n.textContent=Math.round(13*(1-(1-p)**3));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.6});
+ io.observe(n);
+}
+}
+</script>
+</body>
+</html>
