@@ -5,20 +5,20 @@ const siteDescription = 'Rania Khan is an inventor, founder, designer and builde
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.rania-khan.com'),
-  title: 'Rania Khan · Inventor, Founder, Designer, Builder',
+  title: 'Rania Khan',
   description: siteDescription,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: 'https://www.rania-khan.com',
     siteName: 'Rania Khan',
-    title: 'Rania Khan · Inventor, Founder, Designer, Builder',
+    title: 'Rania Khan',
     description: siteDescription,
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Rania Khan: Inventor, Founder, Designer, Builder' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rania Khan · Inventor, Founder, Designer, Builder',
+    title: 'Rania Khan',
     description: siteDescription,
     images: ['/og.png'],
   },
